@@ -233,17 +233,15 @@ main{max-width:1240px;margin:0 auto;padding:16px max(3vw,14px) 80px;display:grid
 .sideEmpty .ic{width:40px;height:40px;opacity:.5}.sideEmpty b{color:var(--ink);font-size:18px}
 .sideHead{display:flex;align-items:center;gap:12px}
 .sideHead div{flex:1}.sideHead h3{font-size:21px;font-weight:800}.sideHead p{color:var(--mut);font-size:14px}
-/* Countdown vor der automatischen Sperre (Wunsch von Max, 2026-12-07): gelb, mit ablaufendem Ring und Zahl */
-.iconBtn.zaehlt{position:relative;background:var(--gelb);color:var(--tinte);animation:zaehlPuls 1s ease-in-out infinite}
+/* Countdown vor der automatischen Sperre (Wunsch von Max, 2026-12-07): ablaufender Ring mit Zahl */
+.iconBtn.zaehlt{position:relative} /* gleiche Farbe wie der Schloss-Knopf, kein Pulsieren – nur der Ring läuft herunter (Wunsch von Max) */
 .iconBtn.zaehlt .uhr{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);rotate:-90deg}
-.uhr-grund{fill:none;stroke:#1b2a412e;stroke-width:3.2}
-.uhr-rest{fill:none;stroke:var(--tinte);stroke-width:3.2;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.uhr-grund{fill:none;stroke:currentColor;stroke-opacity:.25;stroke-width:3.2}
+.uhr-rest{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .iconBtn.zaehlt b{position:relative;font-weight:800;font-size:18px;line-height:1;font-variant-numeric:tabular-nums}
 .uhr-mini{position:relative;font-style:normal;width:30px;height:30px;display:grid;place-items:center;flex:none}
 .uhr-mini .uhr{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
 .uhr-mini b{position:relative;font-size:14px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.clsBtn.zaehlt{animation:zaehlPuls 1s ease-in-out infinite}
-@keyframes zaehlPuls{50%{scale:1.06}}
 .iconBtn.soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .rows{display:grid;gap:8px}
 .rowb{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:var(--r-m);border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;text-align:left;touch-action:manipulation}
