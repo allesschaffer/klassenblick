@@ -77,8 +77,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 /* iPadOS 26: Als Home-Bildschirm-App legt das iPad unter der Statusleiste einen weichen Schleier über den oberen Rand der Seite.
    Darum dort Knöpfe und Zahl-Schild tiefer setzen (Wunsch von Max, 2026-12-07). iPhone (schmal) und Mac bleiben unverändert. */
 @media (display-mode:standalone) and (min-width:700px){
-  .top{padding-top:28px}
-  .gd .gd-kopf{padding-top:28px}
+  .top{padding-top:36px}
+  .gd .gd-kopf{padding-top:36px}
 }
 .top .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:20px;margin-right:auto;white-space:nowrap}
 .top .brand > svg{width:34px;height:34px;flex:none}
