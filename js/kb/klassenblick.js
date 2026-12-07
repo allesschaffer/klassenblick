@@ -21,6 +21,7 @@ import * as Lists from '../core/lists.js';
 import * as Hinweise from './hinweise.js';
 import * as Ferien from '../core/ferien.js';
 import * as HR from '../core/hinweise.js';
+import { SPERR_ZEITEN, sperrSek, sperrText } from '../ui/lock.js';
 
 // Bereiche im Menü des Klassenknopfs (Reihenfolge wie von Max gewünscht).
 const VIEWS = { klasse: 'Klasse', lernende: 'Lernende', noten: 'Noten', listen: 'Listen', hinweise: 'Hinweise' }; // „Export“ entfernt (Wunsch von Max, 2026-12-05): PDFs gibt es bei Noten und im Elterngespräch, die Sicherung kommt in die Einstellungen
@@ -505,7 +506,7 @@ const GRUPPEN = () => [
   { k: 'klassen', ic: 'klasse', c: '#3b6fd8', name: 'Klassen & Schuljahr', pill: offeneWechsel(vault.list('class')).length ? `<span class="sampel jetzt">${icon('achtung')}Schuljahreswechsel offen</span>` : '', sum: `${Ferien.LAENDER[Ferien.land()]} · 1. Halbjahr endet am ${Noten.hjLabel()}` },
   { k: 'bst', ic: 'mail', c: '#8a5cf6', name: 'Bausteine & Mails', sum: `${E.bausteine('beh').length + E.bausteine('hin').length} Bausteine, Mail-Vorlagen` },
   { k: 'hinw', ic: 'hinweise', c: '#d98e00', name: 'Hinweise', sum: (() => { const R = HR.regeln(), n = HR.ARTEN.filter((k) => R[k].an).length; return n === HR.ARTEN.length ? 'Alle Hinweise an' : n ? `${n} von ${HR.ARTEN.length} Hinweisen an` : 'Alle Hinweise aus'; })() },
-  { k: 'sicher', ic: 'schild', c: '#2f9e6a', name: 'Sicherheit & Daten', pill: sicherungPill(), sum: TESTMODUS ? 'Testmodus ohne Sperre' : 'Passwort, Face ID / Touch ID' },
+  { k: 'sicher', ic: 'schild', c: '#2f9e6a', name: 'Sicherheit & Daten', pill: sicherungPill(), sum: TESTMODUS ? 'Testmodus ohne Sperre' : `Passwort, Face ID / Touch ID, Sperre nach ${sperrText()}` },
   { k: 'ueber', ic: 'hin', c: '#6b7a90', name: 'Über klassenblick', sum: 'Wo deine Daten liegen' }
 ];
 const zeile = ({ k, ic, c, name, sum, pill }, attr = `data-seite="${k}"`) => `<button class="setz" ${attr}>${ic ? `<span class="seti" style="background:${c}">${icon(ic)}</span>` : ''}<span class="sett"><b>${esc(name)}</b>${pill || ''}${sum ? `<small>${esc(sum)}</small>` : ''}</span>${icon('right')}</button>`;
@@ -533,7 +534,8 @@ function settingsSeite(k) {
       ${offeneWechsel(vault.list('class')).length ? `<div class="setl sjoffen">${zeile({ ic: 'cal', c: '#3b6fd8', name: `Schuljahreswechsel ${schoolYear().label}`, pill: `<span class="sampel jetzt">${icon('achtung')}Noch offen: ${esc(offeneWechsel(vault.list('class')).map((x) => M.classLabel(x.cls, shiftYear(schoolYear(), -1))).join(', '))}</span>` }, 'id="sjw"')}</div>` : ''}`,
     hinw: hinwInhalt(),
     sicher: sicherungBox() + (TESTMODUS ? '<p class="sub">Im Testmodus ist die Sperre aus. Passwort und Face ID / Touch ID gibt es nur in der richtigen App.</p>'
-      : `<h4 class="seth">Sperre</h4><div class="setl">${zeile({ name: 'Passwort ändern' }, 'id="pw"')}${zeile({ name: '' }, 'id="bio" hidden')}</div>`),
+      : `<h4 class="seth">Sperre</h4><div class="setl">${zeile({ name: 'Passwort ändern' }, 'id="pw"')}${zeile({ name: '' }, 'id="bio" hidden')}</div>`)
+      + `${TESTMODUS ? '<h4 class="seth">Sperre</h4>' : ''}<div class="setl">${zeile({ name: 'Automatisch sperren', sum: `Nach ${sperrText()} ohne Berührung, die letzten 10 Sekunden zählen sichtbar herunter` }, 'id="autosp"')}</div>`,
     ueber: '<p class="note">Alle Daten liegen verschlüsselt nur auf diesem Gerät. Nur wenn du „Schulmail öffnen“ antippst, geht der vorbereitete Text an dein Schulpostfach. Abschicken tust du selbst.</p>'
   }[k];
   const sh = openSheet(`<div class="sh"><h3>${esc(g.name)}</h3><button class="x" aria-label="Schließen">×</button></div>${inhalt}`);
@@ -543,9 +545,19 @@ function settingsSeite(k) {
   if (q('#sjw')) q('#sjw').onclick = () => { zurSeite('klassen'); schuljahrSheet(); };
   if (q('#demo')) q('#demo').onclick = () => { const c = testClass(); M.setActiveClass(c.id); closeAll(); done('Beispielklasse angelegt'); };
   if (q('#pw')) q('#pw').onclick = () => { zurSeite('sicher'); passwordSheet(); };
+  if (q('#autosp')) q('#autosp').onclick = () => { zurSeite('sicher'); sperrZeitSheet(); };
   if (q('#bio')) bioButton(q('#bio'));
   if (k === 'sicher') sicherungBind(sh);
   if (k === 'hinw') hinwBind(sh);
+}
+
+// Automatisch sperren: Zeit ohne Berührung bis zur Sperre (Wunsch von Max, 2026-12-07; Vorgabe 2 Minuten)
+function sperrZeitSheet() {
+  const jetzt = sperrSek();
+  const sh = openSheet(`<div class="sh"><h3>Automatisch sperren</h3><button class="x" aria-label="Schließen">×</button></div>
+    <p class="sub">So lange darf klassenblick unberührt bleiben, dann sperrt es sich. In den letzten 10 Sekunden zählt statt des Schlosses ein Countdown herunter (auf dem Handy unten rechts). Antippen reicht zum Weiterarbeiten.</p>
+    <div class="setl" role="radiogroup" aria-label="Automatisch sperren nach">${SPERR_ZEITEN.map((z) => `<button class="setz" role="radio" aria-checked="${z === jetzt}" data-sek="${z}"><span class="sett"><b>${sperrText(z)}</b></span>${z === jetzt ? icon('check') : ''}</button>`).join('')}</div>`);
+  sh.querySelectorAll('[data-sek]').forEach((b) => { b.onclick = () => { M.saveSettings({ sperreSek: Number(b.dataset.sek) }); closeSheet(); done(`Sperre nach ${sperrText(Number(b.dataset.sek))}`); }; });
 }
 
 // Bundesland: bestimmt Ferien und Feiertage (Wunsch von Max). Tagesansicht und Pfeile überspringen schulfreie Tage,

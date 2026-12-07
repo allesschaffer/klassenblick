@@ -2,6 +2,8 @@
 // Wunsch von Max: nicht automatisch wechseln, sondern „Neue Version – jetzt laden“ mit Knopf.
 // Am Mac (localhost) bleibt der Offline-Speicher aus, damit das automatische Neuladen beim Entwickeln klappt.
 // Zum Ausprobieren dort: ?sw an die Adresse hängen.
+// Gestaltung (Wahl von Max, 2026-12-07, Variante 1): dunkle Pille mit gelbem Pfeil-Symbol, gelber Knopf.
+import { icon } from './dom.js';
 
 const lokal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const an = 'serviceWorker' in navigator && (!lokal || new URLSearchParams(location.search).has('sw'));
@@ -11,7 +13,7 @@ function hinweis(reg) {
   const el = document.createElement('div');
   el.className = 'update';
   el.setAttribute('role', 'status');
-  el.innerHTML = '<span>Neue Version da</span><button type="button">Jetzt laden</button>';
+  el.innerHTML = `<span class="upd-ic">${icon('neu')}</span><span class="upd-t">Neue Version ist da</span><button type="button">Jetzt laden</button>`;
   el.querySelector('button').onclick = () => {
     el.querySelector('button').disabled = true;
     reg.waiting?.postMessage('jetzt-wechseln');
