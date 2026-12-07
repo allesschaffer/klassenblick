@@ -79,7 +79,10 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 @media (display-mode:standalone) and (min-width:700px){
   .top{padding-top:36px}
   .gd .gd-kopf{padding-top:36px}
+  .top .clsBtn>.nbadge{top:-2px} /* Zahl-Schild nur halb so weit über den Knopf, damit es aus dem Schleier bleibt */
 }
+/* WICHTIG (Wunsch von Max): Wird klassenblick anders veröffentlicht (echte App, App Store/TestFlight),
+   diesen ganzen Block wieder entfernen – die Kopfzeile soll dann wieder nach oben. */
 .top .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:20px;margin-right:auto;white-space:nowrap}
 .top .brand > svg{width:34px;height:34px;flex:none}
 .top .brand > .logo-augen{height:24px;width:51.2px} /* 0,8 × 30px Schrift, etwas über der Oberlänge */
