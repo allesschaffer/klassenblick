@@ -73,9 +73,13 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 /* ---------- Kopfzeile ---------- */
 .top{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--barInk);
   display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);
-  /* iPadOS 26 legt unter der Statusleiste einen weichen Schleier über den Inhalt – Knöpfe und Zahl-Schild darum deutlich tiefer setzen.
-     Ohne Statusleiste (Mac, iPhone) bleibt es bei 10px. */
-  padding-top:max(10px,calc(env(safe-area-inset-top) * 2 - 10px))}
+  padding-top:max(10px,env(safe-area-inset-top))}
+/* iPadOS 26: Als Home-Bildschirm-App legt das iPad unter der Statusleiste einen weichen Schleier über den oberen Rand der Seite.
+   Darum dort Knöpfe und Zahl-Schild tiefer setzen (Wunsch von Max, 2026-12-07). iPhone (schmal) und Mac bleiben unverändert. */
+@media (display-mode:standalone) and (min-width:700px){
+  .top{padding-top:28px}
+  .gd .gd-kopf{padding-top:28px}
+}
 .top .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:20px;margin-right:auto;white-space:nowrap}
 .top .brand > svg{width:34px;height:34px;flex:none}
 .top .brand > .logo-augen{height:24px;width:51.2px} /* 0,8 × 30px Schrift, etwas über der Oberlänge */
@@ -1198,7 +1202,7 @@ input.sw:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
 /* ---------- Elterngespräch: Dashboard über den ganzen Bildschirm ---------- */
 body.gd-offen{overflow:hidden}
 .gd{position:fixed;inset:0;z-index:45;background:var(--tafel);border-top:env(safe-area-inset-top) solid var(--bar);display:flex;flex-direction:column;color:var(--ink)}
-.gd-kopf{display:flex;align-items:center;gap:14px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));padding-top:max(12px,calc(env(safe-area-inset-top) - 4px));background:var(--bg);box-shadow:0 1px 0 var(--line);position:relative;z-index:2}
+.gd-kopf{display:flex;align-items:center;gap:14px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));padding-top:max(12px,env(safe-area-inset-top));background:var(--bg);box-shadow:0 1px 0 var(--line);position:relative;z-index:2}
 .gd-kopf .av.md{width:52px;font-size:19px;border-radius:14px;flex:none}
 .gd-wer{flex:1;min-width:0}.gd-wer h2{margin:0;font-size:24px;font-weight:800;line-height:1.15}
 .gd-wer p{margin:2px 0 0;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
