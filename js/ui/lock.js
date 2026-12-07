@@ -34,7 +34,7 @@ export async function renderLock(root) {
     <p class="err" id="err" role="alert"></p>
     ${TESTMODUS && !first ? '<button type="button" class="btn ghost" id="test">Testmodus: ohne Passwort öffnen</button>' : ''}
     <button class="btn ${useBio ? '' : 'pri'}" id="go">${first ? 'Passwort festlegen' : 'Entsperren'}</button>
-    ${first ? `<p class="hint">Mindestens ${vault.MIN_PASSWORD} Zeichen. Am besten ein kurzer Satz, z. B. „Tafel grün Kreide 7“.
+    ${first ? `<p class="hint">Mindestens ${vault.MIN_PASSWORD} Zeichen.
       Das Passwort lässt sich nicht wiederherstellen. Ohne Passwort sind die Daten verloren – nur eine Sicherungskopie hilft dann.</p>` : ''}
   </form></div>`;
   animateEyes(root.querySelector('.lebendig'));

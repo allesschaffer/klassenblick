@@ -6,7 +6,7 @@
 // Gewechselt wird erst, wenn du auf den Knopf tippst (Wunsch von Max).
 
 // <liste>
-const VERSION = '9135eced8b68';
+const VERSION = '0f4f70b7490e';
 const DATEIEN = [
   'css/app.css',
   'fonts/barlow-condensed-700.woff2',
