@@ -1,0 +1,1493 @@
+/* Schulbank – gemeinsames Erscheinungsbild
+   Tinte und Bleistiftgelb aus dem bisherigen klassenblick; abgerundete Systemschrift des iPads.
+   Das Fotoraster der Kinder ist das eine prägende Element, alles andere bleibt ruhig. */
+
+:root{
+  color-scheme:light; /* Dunkelmodus vorerst aus (Wunsch von Max) */
+  --tinte:#1b2a41; --gelb:#ffc93c; --papier:#ffffff; --tafel:#f3f5f9; --linie:#dfe4ec; --grau:#5d6b80;
+  --rot:#e5484d; --blau:#3b6fe0; --orange:#d98e00; --lila:#8e4ec6; --tuerkis:#12a594; --gruen:#22a35a; --pink:#d6409f;
+  --bg:var(--papier); --ink:var(--tinte); --card:var(--tafel); --line:var(--linie); --mut:var(--grau);
+  --bar:var(--tinte); --barInk:#fff; --pri:var(--tinte); --priInk:#fff;
+  --r-s:10px; --r-m:14px; --r-l:20px;
+  --font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1826; --ink:#e8eef7; --card:#18243a; --line:#2a3954; --mut:#9aa8bc;
+    --bar:#0a1220; --pri:#dfe6f1; --priInk:var(--tinte);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1826; --ink:#e8eef7; --card:#18243a; --line:#2a3954; --mut:#9aa8bc;
+  --bar:#0a1220; --pri:#dfe6f1; --priInk:var(--tinte);
+}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--font);overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+
+/* ---------- Bedienelemente ---------- */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);
+  font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;touch-action:manipulation}
+.btn.pri{background:var(--pri);color:var(--priInk);border-color:transparent}
+.btn.del{color:var(--rot)}
+.btn.ghost{background:none;border-color:transparent;color:var(--mut)}
+.btn:disabled{opacity:.5;cursor:default}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+label.f{display:grid;gap:6px;font-size:15px;font-weight:700;color:var(--mut)}
+label.f small{font-weight:600}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password],select{
+  min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);
+  font-size:17px;color:var(--ink);width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.spacer{flex:1}
+.err{color:var(--rot);font-weight:700;font-size:15px;min-height:1.4em}
+
+/* ---------- Sperrbildschirm ---------- */
+.lock{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--bar);color:#fff}
+.lock form{width:min(420px,100%);display:grid;gap:16px}
+.lock .mark{width:84px;height:84px;margin-bottom:4px}
+.lock .mark svg{width:100%;height:100%;display:block}
+.lock .mark:has(.logo-augen){width:99px;height:46.4px;margin-bottom:12px} /* 0,8 × 58px Schrift */
+.lock h1{font-size:34px;font-weight:800}
+.lock p{color:#c5d0e0}
+.lock input{background:#fff;color:var(--tinte);border:0;font-size:20px;min-height:56px}
+.lock .btn.pri{background:var(--gelb);color:var(--tinte);min-height:56px;font-size:18px}
+.lock .err{color:#ffb4b6}
+.lock .hint{font-size:15px;color:#a9b6c9}
+
+/* ---------- Kopfzeile ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--barInk);
+  display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);padding-top:max(10px,env(safe-area-inset-top))}
+.top .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:20px;margin-right:auto;white-space:nowrap}
+.top .brand > svg{width:34px;height:34px;flex:none}
+.top .brand > .logo-augen{height:24px;width:51.2px} /* 0,8 × 30px Schrift, etwas über der Oberlänge */
+.clsBtn{min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--gelb);color:var(--tinte);
+  font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:8px;max-width:46vw}
+.clsBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clsBtn .test{font-size:12px;background:var(--tinte);color:var(--gelb);border-radius:6px;padding:1px 6px}
+.iconBtn{width:48px;height:48px;border-radius:12px;border:0;background:#ffffff1a;color:#fff;display:grid;place-items:center;flex:none}
+.tabs{display:flex;gap:6px;padding:10px max(3vw,14px) 0;max-width:1240px;margin:0 auto}
+.tabs button{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:none;color:var(--mut);font-weight:800;font-size:17px}
+.tabs button[aria-current=true]{background:var(--card);color:var(--ink)}
+
+main{max-width:1240px;margin:0 auto;padding:16px max(3vw,14px) 80px;display:grid;gap:18px}
+.head{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.head h2{font-size:32px;font-weight:800;margin-right:auto}
+.sub{color:var(--mut);font-size:16px}
+
+/* ---------- Fotoraster ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.kid{position:relative;border:0;background:var(--card);border-radius:var(--r-l);padding:10px 10px 12px;display:grid;gap:8px;
+  justify-items:center;text-align:center;touch-action:manipulation;transition:transform .12s}
+.kid:active{transform:scale(.97)}
+.kid b{font-size:17px;line-height:1.2;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kid .cake{position:absolute;top:-8px;right:-8px;width:42px;height:42px;border-radius:50%;background:var(--gelb);display:grid;place-items:center;font-size:22px;box-shadow:0 3px 10px #0003}
+.av{width:100%;aspect-ratio:1;border-radius:var(--r-m);object-fit:cover;display:grid;place-items:center;
+  font-size:34px;font-weight:800;color:#fff;background:var(--blau)}
+.av.sm{width:52px;font-size:19px;border-radius:12px}
+.av.lg{width:112px;font-size:38px}
+
+.bday{display:flex;align-items:center;gap:14px;background:#fff4d9;color:var(--tinte);border-radius:var(--r-l);padding:12px 18px;font-weight:700}
+.bday .em{font-size:34px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bday{background:#3a2f12;color:#ffe6a6}}
+:root[data-theme="dark"] .bday{background:#3a2f12;color:#ffe6a6}
+
+.empty{padding:48px 20px;text-align:center;color:var(--mut);background:var(--card);border-radius:var(--r-l);display:grid;gap:14px;justify-items:center}
+.empty b{color:var(--ink);font-size:20px}
+
+/* ---------- Liste der Kinder ---------- */
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--r-m);padding:10px 14px}
+.item .tx{flex:1;display:grid;gap:2px}
+.item .tx b{font-size:18px}
+.item .tx span{color:var(--mut);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Blatt von unten (Dialoge) ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:#0a122099;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;
+  padding:20px 20px max(24px,env(safe-area-inset-bottom));display:grid;gap:16px;animation:up .2s ease-out}
+@media (min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .sh{display:flex;align-items:center;gap:12px}
+.sheet .sh h3{font-size:24px;font-weight:800;flex:1}
+.x{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);font-size:28px;line-height:1;flex:none}
+.photo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.choice{display:grid;gap:8px}
+.choice button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:var(--r-m);border:2px solid transparent;
+  background:var(--card);font-weight:800;font-size:18px;text-align:left}
+.choice button[aria-current=true]{border-color:var(--gelb)}
+.choice button small{margin-left:auto;color:var(--mut);font-weight:700;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg.seg6{grid-template-columns:repeat(6,1fr)}
+#kx{margin-top:8px}
+.seg button{min-height:52px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);font-weight:800;font-size:20px}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--priInk);border-color:transparent}
+.note{background:var(--card);border-radius:var(--r-m);padding:12px 14px;font-size:15px;color:var(--mut)}
+
+/* ---------- Kurzmeldung mit Rückgängig ---------- */
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;z-index:60;animation:toastIn .28s cubic-bezier(.2,.9,.3,1.2) both;
+  background:var(--tinte);color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;
+  box-shadow:0 10px 30px #0004;font-weight:700;max-width:calc(100vw - 32px)}
+.toast button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--gelb);color:var(--tinte);font-weight:800}
+
+.update{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;z-index:55;white-space:nowrap;animation:toastIn .28s cubic-bezier(.2,.9,.3,1.2) both;
+  background:var(--tinte);color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;
+  box-shadow:0 10px 30px #0004;font-weight:700;max-width:calc(100vw - 32px)}
+.update button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--gelb);color:var(--tinte);font-weight:800;white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.form{display:grid;gap:14px}
+.testmode{font-size:12px;font-weight:700;background:var(--gelb);color:var(--tinte);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* Schriftzug klassenblick: Barlow Condensed (freie Schrift, liegt in fonts/). Fehlt die Datei, springt DIN Condensed ein. */
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url("../fonts/barlow-condensed-700.woff2") format("woff2")}
+.wm{font-family:"Barlow Condensed","DIN Condensed",sans-serif;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:.005em}
+.wm-i{position:relative;display:inline-block}
+.wm-dot{position:absolute;left:50%;transform:translateX(-50%);top:.12em;width:.19em;height:.19em;display:block}
+.wm-dot svg{width:100%;height:100%;display:block;overflow:visible}
+.wm-haken .wm-dot{top:.03em;width:.23em;height:.23em}
+.top .brand .wm{font-size:30px}
+.lock .wm{font-size:58px;display:block}
+.lock h1 small{display:block;font-size:22px;font-weight:700;margin-top:8px;color:#c5d0e0}
+
+/* Start- und Erledigt-Moment */
+.moment{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bar);color:#fff;text-align:center;transition:opacity .35s ease}
+.moment .wm{font-size:clamp(56px,11vw,104px);display:block}
+.moment .m-in{opacity:0}
+.moment.still .m-in{opacity:1}
+.moment .m-tile{position:absolute;left:50%;top:50%;width:clamp(72px,14vw,132px);aspect-ratio:1;translate:-50% -50%;border-radius:22.5%;background:var(--gelb);opacity:0}
+.moment .m-tile svg{width:100%;height:100%;display:block;overflow:visible}
+.moment .m-eyes,.moment .m-pupils{transform-box:fill-box;transform-origin:center}
+.moment p{margin-top:14px;font-size:20px;font-weight:700;color:#c5d0e0}
+.moment.out{opacity:0}
+/* Erfolgs-Banner (unten mittig) */
+.toast.ok{padding:10px 20px 10px 12px;gap:12px}
+.okbox{width:32px;height:32px;flex:none;overflow:visible}
+.okbox .b{fill:var(--gelb);transform-box:fill-box;transform-origin:center;animation:okSpin .6s cubic-bezier(.2,.8,.25,1.15) both}
+.okbox .h{fill:none;stroke:var(--tinte);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:okTick .3s .45s ease-out forwards;transform:rotate(8deg);transform-origin:12px 12px}
+@keyframes toastIn{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes okSpin{from{transform:rotate(-270deg) scale(.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+@keyframes okTick{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.okbox .h{stroke-dashoffset:0}.okbox .b{transform:rotate(8deg)}}
+
+/* Menü am Klassenknopf */
+.menu{position:fixed;z-index:70;min-width:240px;background:var(--bg);color:var(--ink);border-radius:var(--r-l);padding:8px;
+  box-shadow:0 18px 48px #0003,0 0 0 1px var(--line);display:grid;gap:2px;transform-origin:top right;animation:menuIn .16s ease-out}
+.menu button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:0;border-radius:var(--r-m);background:none;color:inherit;font:inherit;font-weight:700;font-size:18px;text-align:left}
+.menu button span{flex:1}
+.menu button:hover,.menu button:focus-visible{background:var(--card);outline:none}
+.menu button[aria-current] {background:var(--card)}
+.menu button .ic{width:20px;height:20px}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.menu .switch{background:var(--gelb);color:var(--tinte);font-weight:800}
+.menu .switch:hover,.menu .switch:focus-visible{background:var(--gelb);box-shadow:inset 0 0 0 2px var(--tinte)}
+@keyframes menuIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+.clsBtn .cl{font-size:13px;font-weight:800;background:var(--tinte);color:var(--gelb);border-radius:7px;padding:2px 7px;white-space:nowrap}
+.clsBtn .cl small{font-size:11px;opacity:.75;font-weight:700}
+.clsBtn .ic{width:22px;height:22px}
+
+/* ---------- Schultag: Raster + Seitenleiste (Schritt 2) ---------- */
+.head .dnav{display:flex;align-items:center;gap:6px}
+.dnav .dl{min-width:9.5em;text-align:center;font-weight:800;font-size:17px}
+.btn.nav{width:48px;padding:0}
+.tag{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.tagMain{display:grid;gap:18px}
+.tag .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.kid[aria-current=true]{box-shadow:0 0 0 3px var(--gelb);background:#fff8e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kid[aria-current=true]{background:#3a2f12}}
+.kid.abs .av{filter:grayscale(1);opacity:.5}
+.kid .dots{position:absolute;top:15px;right:15px;display:flex;gap:4px}
+.kid .dot,.fbh .dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:block}
+.side{position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;background:var(--card);border-radius:var(--r-l);padding:16px;display:grid;gap:12px;overscroll-behavior:contain}
+.sideEmpty{display:grid;justify-items:center;text-align:center;gap:8px;padding:40px 10px;color:var(--mut)}
+.sideEmpty .ic{width:40px;height:40px;opacity:.5}.sideEmpty b{color:var(--ink);font-size:18px}
+.sideHead{display:flex;align-items:center;gap:12px}
+.sideHead div{flex:1}.sideHead h3{font-size:21px;font-weight:800}.sideHead p{color:var(--mut);font-size:14px}
+.iconBtn.soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.rows{display:grid;gap:8px}
+.rowb{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:var(--r-m);border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;text-align:left;touch-action:manipulation}
+.rowb .ic{width:28px;height:28px;color:var(--c)}
+.rowb span{flex:1}.rowb small{font-size:13px;font-weight:700;color:var(--mut)}
+.rowb[aria-pressed=true]{background:var(--c);border-color:transparent;color:#fff}
+.rowb[aria-pressed=true] .ic,.rowb[aria-pressed=true] small{color:#fff}
+.lbl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--c,var(--mut))}
+.lbl .ic{width:18px;height:18px}.lbl small{color:var(--mut);font-weight:700}
+.bst{display:grid;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:7px 12px;min-height:40px;font-size:15px;font-weight:600;text-align:left;line-height:1.3;touch-action:manipulation}
+.chip:active{background:var(--line)}
+.chip.add{border-style:dashed;color:var(--mut);font-weight:700}
+.free{display:grid;gap:8px}
+textarea{width:100%;min-height:90px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);font-size:16px;resize:vertical}
+.ents{display:grid;gap:6px}
+.ent{display:flex;gap:10px;align-items:flex-start;padding:8px 6px 8px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.ent i{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.ent span{flex:1;overflow-wrap:anywhere}.ent small{color:var(--mut);font-weight:700}
+.ent button{border:0;background:none;color:var(--mut);min-width:40px;min-height:36px;font-size:20px;border-radius:10px}
+.mailcard,.fb{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;display:grid;gap:10px}
+.mailcard pre,.fb pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.45;margin:0;color:var(--mut);max-height:220px;overflow:auto}
+.mailcard .row .btn,.fb .row .btn{flex:1;text-decoration:none}
+.mailcard.sent,.fb.sent{opacity:.75}
+.sub.small{font-size:13px;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mailBox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:var(--r-l);padding:14px 16px}
+.mailBox>div{flex:1 1 220px}.mailBox p{color:var(--mut);font-size:15px}
+.fbl{display:grid;gap:12px}
+.fbh{display:flex;align-items:center;gap:10px}.fbh b{flex:1}.fbh .dots{display:flex;gap:4px}.fbh .st{color:var(--mut);font-weight:700}
+.bstEdit{display:grid;gap:8px}
+.bstEdit h4{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;color:var(--c)}
+.bstEdit .ent{background:var(--card)}
+@media (max-width:760px){.tag{grid-template-columns:1fr}.side{position:static;max-height:none}.dnav .dl{min-width:0}}
+.lock .bioBtn{min-height:60px;font-size:19px}
+.lock .or{text-align:center;font-size:15px;color:#a9b6c9;margin:-4px 0 -6px}
+.lock #go:not(.pri){background:#ffffff1a;color:#fff;border:0}
+
+/* ---------- Pop-up zum Eintragen: drei Spalten (Wunsch von Max) ---------- */
+.sheet.wide{width:min(1120px,100%);gap:14px}
+.sheet.wide .sh{gap:8px}.sheet.wide .sh .who2{flex:1}.sheet.wide .sh h3{font-size:24px}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.pcol{background:var(--card);border-radius:var(--r-l);padding:14px;display:grid;gap:10px;align-content:start}
+.pcol h4,.pfoot h4{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:800;color:var(--c,var(--ink))}
+.pcol h4 .ic,.pfoot h4 .ic{width:22px;height:22px}
+.pcol .rowb{min-height:64px}
+.chip .who{font-weight:800;color:var(--lila)}
+.pfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.pfoot>section{display:grid;gap:8px}
+.pfoot .ent{background:var(--card)}
+@media (max-width:860px){.pcols{grid-template-columns:1fr}.pfoot{grid-template-columns:1fr}}
+/* Neue Anordnung: oben eine Zeile, darunter Verhalten | Hinweis | Mail */
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prow .rowb{min-height:72px;justify-content:center;font-size:19px}
+.prow .rowb span{flex:none}
+.prow .rowb .ic{width:30px;height:30px}
+.chip[aria-pressed=true]{background:var(--c);border-color:transparent;color:#fff;font-weight:700}
+.chip[aria-pressed=true] .who{color:#fff}
+.mailcol pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.45;margin:0;color:var(--mut);max-height:320px;overflow:auto;background:var(--bg);border-radius:var(--r-s);padding:10px}
+.mailcol .row .btn{flex:1;text-decoration:none}
+.mailcol.sent pre{opacity:.7}
+@media (max-width:860px){.prow{grid-template-columns:1fr}}
+.mailcol .row{display:grid;grid-template-columns:1fr;gap:8px}
+/* Obere Zeile im gemeinsamen Rahmen in Header-Blau, Knöpfe etwas kleiner (Wunsch von Max) */
+.prow{background:var(--bar);border-radius:var(--r-l);padding:8px;gap:8px}
+.prow .rowb{min-height:54px;font-size:17px;border:0;background:#ffffff14;color:#fff}
+.prow .rowb .ic{width:24px;height:24px;color:#fff;opacity:.85}
+.prow .rowb[aria-pressed=true]{background:var(--c);color:#fff}
+.prow .rowb[aria-pressed=true] .ic{opacity:1}
+/* Knöpfe weiß, Symbol in der Farbe der Sache; gewählt nimmt der Knopf diese Farbe an (Wunsch von Max) */
+.prow .rowb{background:#fff;color:var(--tinte)}
+.prow .rowb .ic{color:var(--c);opacity:1}
+.prow .rowb[aria-pressed=true]{background:var(--c);color:#fff}
+.prow .rowb[aria-pressed=true] .ic{color:#fff}
+/* Mail-Spalte: Empfänger oben, Text bearbeitbar */
+.mailcol .to{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.mailcol .to b{color:var(--ink)}
+.mailcol textarea{min-height:300px;font-size:14px;line-height:1.45}
+/* Kopf des Pop-ups bleibt oben stehen, der Inhalt scrollt darunter (Wunsch von Max) */
+.sheet.wide{padding-top:0}
+.sheet.wide>.sh{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 12px;margin-bottom:-4px;box-shadow:0 1px 0 var(--line)}
+.fbsep{margin:10px 0 -2px;font-size:15px;font-weight:800;color:var(--mut);display:flex;align-items:center;gap:10px}.fbsep::after{content:"";flex:1;height:1px;background:var(--line)}
+/* Für alle Pop-ups (Wunsch von Max): Kopf oben fixiert, X immer oben rechts, Inhalt scrollt darunter */
+.sheet{padding-top:0}
+.sheet>.sh{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 12px;margin-bottom:-4px;box-shadow:0 1px 0 var(--line)}
+.sheet>.sh>.x{margin-left:auto}
+.sheet>.sh>div:not([class]),.sheet>.sh>.who2{flex:1;min-width:0}
+.bday.soon{background:var(--card);color:var(--ink)}
+/* Alle Geburtstage in einem gemeinsamen Kasten (Wunsch von Max) */
+.bdays{list-style:none;margin:0;padding:10px 18px;background:#fff4d9;color:var(--tinte);border-radius:var(--r-l);display:grid;gap:2px;font-weight:700}
+.bdays.soon{background:var(--card);color:var(--ink)}
+.bdays li{display:flex;align-items:center;gap:12px;min-height:38px}
+.bdays li.soon{color:var(--mut);font-weight:600}
+.bdays .em{font-size:24px;width:30px;text-align:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bdays:not(.soon){background:#3a2f12;color:#ffe6a6}}
+:root[data-theme="dark"] .bdays:not(.soon){background:#3a2f12;color:#ffe6a6}
+/* Geburtstage als einzelne Kästen nebeneinander: 1 breit, 2 nebeneinander, 3 in einer Reihe, 4 als 2×2 (Wunsch von Max) */
+.bdays{background:none!important;padding:0;display:grid;gap:12px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+.bdays li{background:#fff4d9;color:var(--tinte);border-radius:var(--r-l);padding:12px 16px;min-height:64px;font-weight:700;line-height:1.3}
+.bdays li.soon{background:var(--card);color:var(--mut);font-weight:600}
+.bdays .em{font-size:28px;flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bdays li:not(.soon){background:#3a2f12;color:#ffe6a6}}
+:root[data-theme="dark"] .bdays li:not(.soon){background:#3a2f12;color:#ffe6a6}
+@media (max-width:620px){.bdays{grid-template-columns:1fr}}
+
+/* Kopf der Klassenansicht: Titel links, Datum rechts mit aufklappbarem Monatskalender */
+.head .ttl{display:grid;gap:2px;margin-right:auto}
+.head .ttl h2{margin:0}
+.head .dnav{position:relative;margin-left:auto}
+.dnav .dl{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);font-weight:800;font-size:17px;min-width:0}
+.dnav .dl .ic{width:20px;height:20px}
+.dnav .dl[aria-expanded=true]{border-color:var(--tinte);box-shadow:0 0 0 2px var(--gelb)}
+.cal{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:340px;background:var(--bg);border-radius:var(--r-l);box-shadow:0 18px 48px #0003,0 0 0 1px var(--line);padding:12px;display:grid;gap:8px;animation:menuIn .16s ease-out}
+.calHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calHead b{font-size:18px}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calGrid i{font-style:normal;font-size:13px;font-weight:800;color:var(--mut);padding:4px 0}
+.calGrid button{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:none;font-weight:700;font-size:16px}
+.calGrid button:hover:not(:disabled){background:var(--card)}
+.calGrid button.we{color:var(--mut);font-weight:500}
+.calGrid button.today{box-shadow:inset 0 0 0 2px var(--gelb)}
+.calGrid button[aria-current=date]{background:var(--tinte);color:#fff}
+.calGrid button:disabled{opacity:.3;cursor:default}
+.calGrid button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--blau)}
+.calGrid button[aria-current=date].has::after{background:var(--gelb)}
+.calToday{justify-self:center}
+@media (max-width:620px){.head .dnav{margin-left:0}.cal{right:auto;left:0;width:min(340px,calc(100vw - 28px))}}
+.calToday{justify-self:stretch;background:var(--gelb);color:var(--tinte);border:0;font-weight:800}
+/* Datums-Knopf immer gleich breit, damit die Pfeile nicht springen */
+.dnav .dl{width:13.5em;justify-content:space-between;font-variant-numeric:tabular-nums}
+.dnav .dl>span{flex:1;text-align:center}
+/* Lebendige Augen auf dem Sperrbildschirm */
+.lebendig .lid{fill:var(--bar);transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+.lebendig .pup{transform-box:view-box}
+/* Handy hochkant (Wunsch von Max): drei Kacheln nebeneinander, Datum über die ganze Breite */
+@media (max-width:620px){
+  .tagMain .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kid{padding:6px 6px 8px;gap:5px;border-radius:var(--r-m)}
+  .kid b{font-size:14px}
+  .kid .av{font-size:22px}
+  .kid .dots{top:10px;right:10px;gap:3px}
+  .kid .dot{width:11px;height:11px}
+  .kid .cake{width:30px;height:30px;font-size:16px;top:-6px;right:-6px}
+  .head .dnav{width:100%;margin-left:0}
+  .dnav .dl{flex:1;width:auto}
+}
+/* Pop-up-Kopf auf dem Handy (Wunsch von Max): nur Foto, Name, Tag und X. Blättern und Bearbeiten gibt es ab iPad-Breite. */
+@media (max-width:620px){
+  .sheet.wide>.sh>.pv,.sheet.wide>.sh>.nx,.sheet.wide>.sh>.ed{display:none}
+  .sheet.wide>.sh>.who2 h3{font-size:21px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet.wide>.sh>.who2 .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Kopfleiste auf dem Handy (Variante 4): Augen und Schriftzug, rechts nur der Menü-Knopf. Einstellungen und Sperren stehen im Menü. */
+@media (max-width:620px){
+  .top #cfg,.top #lock{display:none}
+  .clsBtn[aria-haspopup] span{display:none}
+  .clsBtn{padding:0 14px;gap:6px}
+}
+/* Rückmeldungen auf dem Handy: „Schulmail öffnen“ und „Text kopieren“ untereinander, damit die Schrift passt (Wunsch von Max) */
+@media (max-width:620px){
+  .fb .row{flex-direction:column;align-items:stretch}
+  .fb .row .btn{width:100%;justify-content:center}
+}
+/* Formular-Knöpfe auf dem Handy (Wunsch von Max): Speichern oben und breit, darunter Abbrechen, Löschen abgesetzt ganz unten */
+@media (max-width:620px){
+  .row.acts{flex-direction:column;align-items:stretch;gap:8px}
+  .row.acts .spacer{display:none}
+  .row.acts .btn{width:100%;justify-content:center}
+  .row.acts .pri{order:-2}
+  .row.acts .x-cancel{order:-1}
+  .row.acts .del{order:1;margin-top:14px}
+}
+/* Lernende auf dem Handy (Wunsch von Max): runder „+“-Knopf neben der Überschrift, Bearbeiten nur als Stift */
+.editBtn .ic{display:none}
+@media (max-width:620px){
+  .head:has(.addBtn){flex-wrap:nowrap;align-items:center}
+  .addBtn{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;justify-content:center;flex:none}
+  .addBtn span{display:none}
+  .addBtn .ic{width:26px;height:26px}
+  .editBtn{width:48px;height:48px;min-height:0;padding:0;justify-content:center;flex:none}
+  .editBtn span{display:none}
+  .editBtn .ic{display:block;width:22px;height:22px}
+}
+/* Klasse bearbeiten: Anzeige hervorgehoben (Wunsch von Max) */
+.pvBox{display:grid;gap:2px;padding:12px 16px;border-radius:var(--r-m);background:var(--card);border-left:6px solid var(--gelb)}
+.pvBox small{font-size:13px;font-weight:700;color:var(--mut)}
+.pvBox b{font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+/* Klasse wählen: Stift neben jeder Klasse, „Neue Klasse“ als letzte Zeile der Liste */
+.clist .crow{display:flex;gap:8px;align-items:stretch}
+.clist .crow>[data-c]{flex:1;min-width:0}
+.clist .cedit{width:56px;height:auto;min-height:56px;border-radius:var(--r-m)}
+.clist .cnew{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:var(--r-m);border:2px dashed var(--line);background:none;color:var(--ink);font:inherit;font-weight:800;font-size:17px}
+.clist .cnew:hover,.clist .cnew:focus-visible{border-color:var(--tinte)}
+.clist .cnew .ic{width:20px;height:20px}
+.clist .cedit{padding:0;justify-content:center;display:grid;place-items:center;background:var(--card);border:2px solid transparent}
+/* ---------- Schritt 3: Listen ---------- */
+/* Roter Kreis mit Zahl offener Abgaben (Wunsch von Max): oben rechts am Menü-Knopf und bei „Listen“ im Menü */
+.nbadge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rot);color:#fff;font:800 13px/22px system-ui,sans-serif;font-style:normal;text-align:center;display:inline-block}
+.clsBtn{position:relative}
+.clsBtn>.nbadge{position:absolute;top:-7px;right:-7px;box-shadow:0 0 0 2px var(--bar)}
+.menu .nbadge{margin-left:auto}
+.menu button span+.nbadge{margin-left:0}
+.lh{margin:8px 0 -6px;font-size:15px;font-weight:800;color:var(--mut)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lcard{display:grid;gap:8px;text-align:left;padding:16px;border-radius:var(--r-l);border:2px solid transparent;background:var(--card);color:var(--ink);font:inherit}
+.lcard .lt{display:flex;align-items:center;gap:8px}.lcard .lt b{font-size:18px;font-weight:800;flex:1;min-width:0;overflow-wrap:anywhere}
+.lcard .lm{font-size:14px;color:var(--mut);font-weight:700}
+.lcard .lc{font-size:14px;color:var(--mut)}
+.lcard .lwer{font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.lcard .lwer b{font-weight:800}
+.lbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.lbar i{display:block;height:100%;background:var(--gruen);border-radius:4px}
+.lcard.late{border-color:var(--rot)}
+.lateTag{font-size:12px;font-weight:800;color:#fff;background:var(--rot);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.lateTxt{color:var(--rot);font-weight:700}
+.btn.lnk{border:0;background:none;padding:0 4px 0 0;min-height:40px;font-weight:800;color:var(--mut);display:inline-flex;align-items:center;gap:4px}
+.lkids{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.kid.ck .ckm{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.kid.ck .ckm .ic{width:20px;height:20px;stroke-width:3}
+.kid.ck.on{box-shadow:0 0 0 3px var(--gruen)}
+.kid.ck.on .ckm{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.lacts{margin-top:8px}
+.row.rem .btn{text-decoration:none}
+.sheet #rt{width:100%;min-height:200px;font-size:15px;line-height:1.45}
+@media (max-width:620px){
+  .lkids{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kid.ck .ckm{top:9px;right:9px;width:26px;height:26px}
+  .kid.ck .ckm .ic{width:16px;height:16px}
+  .lacts{flex-direction:column;align-items:stretch}.lacts .spacer{display:none}.lacts .btn{width:100%;justify-content:center}
+  .lacts .del{margin-top:10px}
+  .row.rem{flex-direction:column;align-items:stretch}.row.rem .btn{width:100%;justify-content:center}
+}
+/* Abgehakt wie im alten klassenblick (Wunsch von Max): Kachel grau, großer gelber Kreis mit Haken über dem Foto */
+.kid.ck .ckm{display:none}
+.kid.ck.on{box-shadow:none}
+.kid.ck.on .av{filter:grayscale(1);opacity:.4}
+.kid.ck.on b{color:var(--mut)}
+.kid.ck.on .ckm{display:grid;place-items:center;position:absolute;top:10px;left:10px;right:10px;width:auto;height:auto;aspect-ratio:1;background:none;border:0;border-radius:0;color:var(--tinte)}
+.kid.ck.on .ckm .ic{width:74%;height:74%;padding:14%;box-sizing:border-box;border-radius:50%;background:var(--gelb);stroke-width:3.2;box-shadow:0 4px 14px #0003}
+@media (max-width:620px){
+  .kid.ck.on .ckm{top:6px;left:6px;right:6px;width:auto;height:auto}
+  .kid.ck.on .ckm .ic{width:74%;height:74%}
+}
+/* Aktive und erledigte Listen klar unterscheiden (Wunsch von Max): aktiv gelb markiert, erledigt grau und zurückgenommen */
+.lh{display:flex;align-items:center;gap:10px;margin:12px 0 -2px}
+.lh span{padding:5px 12px;border-radius:999px;font-size:15px;font-weight:800}
+.lh i{font-style:normal;font-size:14px;font-weight:800;color:var(--mut)}
+.lhAct span{background:var(--gelb);color:var(--tinte)}
+.lhFin span{background:var(--line);color:var(--mut)}
+.lcard{border-left:8px solid var(--gelb)}
+.lcard.late{border-color:var(--rot);border-left-color:var(--rot)}
+.lcard.fin{background:none;border:2px dashed var(--line);color:var(--mut)}
+.lcard.fin .lt b{color:var(--mut);font-weight:700}
+.lcard.fin .lbar i{background:var(--grau)}
+.finMark{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex:none}
+.finMark .ic{width:15px;height:15px;stroke-width:3;color:var(--mut)}
+.lbar i{background:var(--gelb)}
+.lcard.fin .lbar i{background:var(--grau);opacity:.5}
+.lcard.fin .lm{color:var(--mut);font-weight:600}
+/* Ohne gelben Streifen links (Wunsch von Max) */
+.lcard{border-left:2px solid transparent}
+.lcard.late{border-left-color:var(--rot)}
+.lcard.fin{border-left:2px dashed var(--line)}
+/* Geöffnete Liste aufgeräumt (Wunsch von Max) */
+.lhead{display:flex;align-items:flex-start;gap:12px}
+.lhead>.iconBtn{flex:none;margin-top:2px}
+.lhead .ttl{flex:1;min-width:0;display:grid;gap:6px;margin:0}
+.lhead .ttl h2{overflow-wrap:anywhere}
+.lhead .lbar{max-width:420px}
+.lbar.finBar i{background:var(--grau);opacity:.5}
+.lacts2{display:flex;gap:10px;flex-wrap:wrap}
+.ldelRow{display:flex;justify-content:center;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+.btn.lnkDel{border:0;background:none;font-weight:700}
+@media (max-width:620px){
+  .lhead{gap:10px}
+  .lhead .ttl h2{font-size:26px}
+  .lacts2{display:grid;grid-template-columns:1fr}
+  .lacts2 .btn{width:100%;justify-content:center}
+}
+/* Zurück und Stift mittig zum Titelblock, Löschen als richtiger Knopf (Wunsch von Max) */
+.lhead{align-items:center}
+.lhead>.iconBtn{margin-top:0}
+.btn.delBtn{border:1px solid #f3c2c4;background:#fdeeee;color:var(--rot);font-weight:800;min-width:200px;justify-content:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.delBtn{background:#3a1d1f;border-color:#6b2c30}}
+@media (max-width:620px){.ldelRow .btn.delBtn{width:100%}}
+
+/* Geöffnete Liste: Fortschritts-Karte (Wunsch von Max, Vorschlag 3) – iPad und Smartphone.
+   Auf dem Smartphone bleibt „Liste löschen“ unter den Kacheln, auf dem iPad steht es oben bei den Knöpfen. */
+.delTop{display:none}
+.lacts2:not(:has(>:not(.delTop))){display:none}
+.ltop{display:grid;align-items:center;column-gap:16px;row-gap:12px;background:var(--card);border-radius:var(--r-l);padding:16px 18px}
+.ltop .lhead,.ltop .ttl{display:contents}
+.ltop #lb{grid-area:back}
+.ltop #led{grid-area:edit}
+.ltop .ttl h2{grid-area:title;font-size:26px;line-height:1.15}
+.ltop .ttl>.sub{display:none}
+.ltop .linfo{display:inline;margin-left:8px;font-size:15px;white-space:nowrap;color:var(--mut);font-weight:700}
+.ltop .linfo.lateTxt{color:var(--rot)}
+.ltop .lnum{display:block;grid-area:num;font-size:44px;font-weight:800;line-height:1;white-space:nowrap}
+.ltop .lnum small{font-size:20px;color:var(--mut);font-weight:700}
+.ltop .lbar{grid-area:bar;max-width:none;width:100%;height:10px;border-radius:5px}
+.ltop .lopenN{display:block;grid-area:open;margin:0;font-size:15px;line-height:1.35;color:var(--mut)}
+.ltop .lopenN b{display:block;color:var(--ink)}
+.ltop .lacts2{grid-area:acts;display:grid;gap:10px}
+.ltop .lacts2 .btn{justify-content:center;text-align:center;line-height:1.15;padding:4px 8px;font-size:15px;gap:6px}
+@media (min-width:621px){
+  .ltop{grid-template-columns:auto auto minmax(0,1fr) minmax(0,1.15fr) auto;
+    grid-template-areas:"back title title title edit" "num num bar open open" "acts acts acts acts acts"}
+  .ltop .lopenN{padding-left:16px;border-left:2px solid var(--line)}
+  .ltop:not(:has(.lopenN)) .lbar{grid-column:3/-1}
+  .ltop .lacts2{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .ltop .delTop{display:inline-flex}
+  .ldelRow{display:none}
+  .lkids{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media (max-width:620px){
+  .ltop{grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:12px;row-gap:12px;padding:14px}
+  .ltop{grid-template-areas:"back title title edit" "num num bar bar" "open open open open" "acts acts acts acts"}
+  .ltop .ttl h2{font-size:22px}
+  .ltop .linfo{display:block;margin:3px 0 0;white-space:normal;font-size:14px}
+  .ltop .lnum{font-size:36px}
+  .ltop .lnum small{font-size:17px}
+  .ltop .lopenN{font-size:14px;padding-top:10px;border-top:1px solid var(--line)}
+  .ltop .lacts2{grid-template-columns:1fr}
+  .ltop .lacts2 .btn{width:100%;font-size:16px}
+}
+
+/* „Zuletzt erinnert“ und eingeklappte erledigte Listen (Wünsche von Max) */
+.ltop .lremd{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.finBox{display:grid;gap:12px}
+.finBox>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;width:max-content;border-radius:var(--r-s)}
+.finBox>summary::-webkit-details-marker{display:none}
+.finBox>summary .ic{color:var(--mut);transition:transform .2s}
+.finBox[open]>summary .ic{transform:rotate(180deg)}
+.finBox>.lgrid{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.finBox>summary .ic{transition:none}}
+/* Runder Plus-Knopf jetzt auch auf iPad und großem Bildschirm (Wunsch von Max) */
+.head:has(.addBtn){flex-wrap:nowrap;align-items:center}
+.addBtn{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;justify-content:center;flex:none}
+.addBtn span{display:none}
+.addBtn .ic{width:26px;height:26px}
+
+/* ---------- Noten (Schritt 4, Wünsche von Max) ---------- */
+.nhead{align-items:center;flex-wrap:nowrap}
+.nhead h2{flex:1}
+.hjSeg{display:flex;gap:4px;padding:4px;background:var(--card);border-radius:14px}
+.hjSeg button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:15px;color:var(--mut)}
+.hjSeg button[aria-pressed=true]{background:var(--pri);color:var(--priInk)}
+.ftabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:800;font-size:16px}
+.ftabs button[aria-selected=true]{background:var(--fc,var(--gelb));border-color:var(--fc,var(--gelb));color:var(--fcInk,var(--tinte))}
+.fpanel{display:grid;gap:14px}
+.fbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r-l);padding:12px 14px 12px 18px}
+.fttl{flex:1;display:grid;gap:2px}.fttl b{font-size:22px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.facts .btn{justify-content:center}
+.ntab{display:grid;gap:6px}
+.nrow{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));align-items:center;gap:8px;border:0;background:var(--card);border-radius:var(--r-m);padding:8px 12px;text-align:center;font-size:18px;font-weight:700;color:var(--ink)}
+.nrow>span:first-child{text-align:left}
+.nrow small{font-size:12px;color:var(--mut);margin-left:4px;font-weight:700;vertical-align:super}
+.nrow.nhd{background:transparent;padding:0 12px;font-size:13px;color:var(--mut);font-weight:800}
+.nname{display:flex;align-items:center;gap:10px;min-width:0}
+.nname .av.sm{width:40px;font-size:15px;border-radius:10px;flex:none}
+.nname b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ng{font-weight:900;font-size:20px}
+.nah{margin-top:6px}
+.acard .lc{display:flex;justify-content:space-between;gap:8px}
+.rgrid .kid{position:relative}
+.rnote{position:absolute;top:6px;right:6px;background:var(--gelb);color:var(--tinte);font-weight:900;font-size:15px;border-radius:999px;padding:2px 9px;box-shadow:0 2px 8px #0002}
+.npad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.npad button{min-height:56px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:800;color:var(--ink)}
+.npad button[aria-pressed=true]{background:var(--gelb);border-color:var(--gelb);color:var(--tinte)}
+.npad .n6{grid-column:2}
+.sheet .who{flex:1;display:flex;align-items:center;gap:12px}
+.sheet .who .av.sm{width:48px;font-size:17px}
+.sheet .who h3{flex:none}
+.kstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kstat span{background:var(--card);border-radius:var(--r-m);padding:10px;display:grid;justify-items:center;gap:2px}
+.kstat small{font-size:13px;color:var(--mut);font-weight:700}.kstat b{font-size:26px}
+.kstat .kg{background:var(--gelb);color:var(--tinte)}.kstat .kg small{color:var(--tinte)}
+.kh{font-size:16px;margin-top:4px}
+.klist{display:grid;gap:6px}
+.kli{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:var(--r-s);padding:6px 6px 6px 14px}
+.kli span{flex:1;color:var(--mut);font-weight:600}.kli b{font-size:20px;min-width:36px;text-align:center}
+.kli:not(:has(button)){padding-right:14px}
+.iconBtn.sm{width:38px;height:38px;font-size:22px}
+.flab{font-size:15px;font-weight:700;color:var(--mut)}
+.wbox{display:flex;justify-content:space-between;font-weight:700}
+.wbox b{font-size:20px}
+input[type=range]{width:100%;accent-color:var(--tinte)}
+.shBtns{display:flex;gap:8px}
+.ein{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+/* Eintrage-Fenster (Wunsch von Max): links Notenfeld auf hellblauer Fläche (Blau wie Ferien im Kalender), rechts Lernende auf grauer Fläche */
+.einL{display:grid;gap:12px;position:sticky;top:90px;background:#e8f0fb;border:1px solid #dbe7f8;border-radius:var(--r-l);padding:16px}
+.einL .npad button:not([aria-pressed=true]){background:#fff;border-color:#c9d9f1}
+.einTrenn{border:0;border-top:1px solid #c9d9f1;margin:6px 0 2px;width:100%}
+.einWho{display:flex;align-items:center;gap:14px}
+.einWho .av{width:72px;font-size:26px;border-radius:16px}
+.einWho b{font-size:24px}
+.einOpt{display:grid;gap:8px}.einOpt .btn{justify-content:center;min-height:48px;background:#fff}
+.einOpt .btn.einDel{background:transparent;border:2px solid var(--rot);color:var(--rot);font-weight:800}
+.einOpt .btn.einDel:disabled{border-color:#f3c2c4;color:#eba3a6;opacity:1}
+.einR{display:grid;gap:6px;background:var(--card);border-radius:var(--r-l);padding:10px}
+.einR .eli{background:#fff}
+.einR .eli.cur{background:#e8f0fb}
+.eli{display:flex;align-items:center;gap:10px;border:2px solid transparent;background:var(--card);border-radius:var(--r-s);padding:5px 12px 5px 5px;text-align:left;font-size:16px;font-weight:700;color:var(--ink)}
+.eli .av.sm{width:36px;font-size:14px;border-radius:9px}
+.eli>span:not(.av){flex:1}.eli .av{flex:none}.eli b{font-size:18px}
+.eli.cur{border-color:var(--tinte);background:var(--bg)}
+@media (max-width:620px){
+  .nhead{flex-wrap:wrap}
+  .nhead .hjSeg{order:3;width:100%}.nhead .hjSeg button{flex:1}
+  .facts{grid-template-columns:1fr}
+  .nrow{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));padding:6px 8px;font-size:16px;gap:4px}
+  .nrow.nhd{padding:0 8px;font-size:11px}
+  .nname .av.sm{width:32px;font-size:13px}
+  .nname{gap:6px}
+  .ng{font-size:17px}
+  .rgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ein{grid-template-columns:1fr}
+  .einL{position:static}
+}
+.sheet.einSheet{width:min(880px,100%)}
+.einSheet .sh>div:first-child{flex:1;min-width:0}
+@media (max-width:620px){.head.nhead:has(.addBtn){flex-wrap:wrap}}
+.wrow{display:flex;align-items:center;gap:12px}
+.wstep{font-size:26px;font-weight:800;line-height:1}
+.hjTag{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;color:var(--mut)}
+@media (max-width:620px){.nhead .hjTag{order:0}.head.nhead:has(.addBtn){flex-wrap:nowrap}}
+.hjBox{display:flex;gap:4px;padding:4px;background:var(--card);border-radius:14px}
+.hjBox span{padding:8px 14px;border-radius:10px;font-weight:800;font-size:15px;color:var(--mut)}
+.hjBox span.on{background:var(--pri);color:var(--priInk)}
+@media (max-width:620px){.hjBox span{padding:7px 10px;font-size:14px}}
+@media (max-width:620px){
+  .head.nhead:has(.addBtn){flex-wrap:wrap}
+  .nhead .hjBox{order:3;width:100%}
+  .nhead .hjBox span{flex:1;text-align:center}
+}
+.ftl{display:flex;gap:8px}
+.ftabs .fnew{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px dashed var(--line);background:transparent;font-weight:800;font-size:16px;color:var(--mut)}
+.ftabs .fnew .ic{width:20px;height:20px}
+.ftabs{flex-wrap:wrap;overflow:visible}
+.ftl{display:contents}
+.lwahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lwahl button{display:grid;justify-items:start;gap:6px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);padding:18px;color:var(--ink)}
+.lwahl .ic{width:30px;height:30px}
+.lwahl b{font-size:20px}.lwahl span{color:var(--mut);font-size:15px}
+@media (max-width:620px){.lwahl{grid-template-columns:1fr}}
+
+/* Tools-Knopf in der Kopfleiste (Wunsch von Max) */
+.toolBtn{min-height:48px;padding:0 14px;border-radius:12px;border:0;background:#ffffff1a;color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;flex:none}
+.toolBtn .ic{width:20px;height:20px}
+/* Auf dem Handy stehen die Tools im Menü statt in der Kopfleiste (Wunsch von Max) */
+@media (max-width:620px){.top #tools{display:none}}
+
+/* Gewichtung dezent: neutraler Kasten, darunter ein schmaler Balken Gelb (mündlich) | Dunkelblau wie die Kopfleiste (schriftlich).
+   Grenze folgt dem Regler (Wunsch von Max) */
+@property --wm{syntax:'<percentage>';inherits:true;initial-value:50%}
+.wsplit{--wm:50%;--wS:var(--tinte);transition:--wm .25s ease}
+/* Im Dunkelmodus wäre das Dunkelblau unsichtbar, dort etwas heller */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wsplit{--wS:#6f88b3}}
+:root[data-theme="dark"] .wsplit{--wS:#6f88b3}
+@media (prefers-reduced-motion:reduce){.wsplit{transition:none}}
+.wlab{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;color:var(--mut)}
+.wlab b{font-size:18px;font-weight:800;color:var(--ink)}
+.wl-m,.wl-s{display:inline-flex;align-items:baseline;gap:6px}
+.wl-m::before,.wl-s::before{content:"";width:10px;height:10px;border-radius:3px;align-self:center}
+.wl-m::before{background:var(--fc,var(--gelb))}
+.wl-s::before{background:var(--wS)}
+.wmeter{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--fc,var(--gelb)) 0 calc(var(--wm) - 2px),transparent calc(var(--wm) - 2px) calc(var(--wm) + 2px),var(--wS) calc(var(--wm) + 2px) 100%)}
+.fbar.wsplit{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:14px 14px 16px 18px}
+.fbar.wsplit .wlab,.fbar.wsplit .wmeter{grid-column:1/-1}
+.wbox.wsplit{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:8px;background:var(--card);border-radius:var(--r-m);padding:12px 16px 14px}
+
+/* Noten: Umschalter Leistungen | Lernende (Wunsch von Max) */
+.nseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--card);border-radius:var(--r-m)}
+.nseg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:calc(var(--r-m) - 4px);background:none;color:var(--mut);font:inherit;font-weight:800;font-size:16px}
+.nseg button .ic{width:20px;height:20px}
+.nseg button i{font-style:normal;font-size:13px;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--ink)}
+.nseg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(27,42,65,.14)}
+.nseg button[aria-pressed=true] i{background:var(--fc,var(--gelb));color:var(--fcInk,var(--tinte))}
+/* Leistungsliste: ohne Farbstreifen (Wunsch von Max), die Art steht als Farbschild in der Zeile:
+   Fachfarbe = mündlich, Dunkelblau = schriftlich (wie Gewichtungsbalken) */
+.llist{display:grid;gap:6px}
+.lrow{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;border:0;background:var(--card);border-radius:var(--r-m);padding:10px 14px;color:var(--ink);font:inherit}
+.lrow .lx small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.lrow .lart{font-style:normal;font-size:12px;font-weight:800;line-height:1;padding:4px 8px;border-radius:999px;background:var(--fc,var(--gelb));color:var(--fcInk,var(--tinte))}
+.lrow.lr-s .lart{background:var(--tinte);color:#fff}
+.lrow .ld{font-weight:700;color:var(--mut);font-size:15px}
+.lrow .lx{display:grid;gap:2px;min-width:0}.lrow .lx b{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.lrow .lx small{color:var(--mut);font-size:14px}
+.lrow .la{display:grid;justify-items:end;line-height:1.1}.lrow .la small{font-size:12px;color:var(--mut)}.lrow .la b{font-size:20px;font-weight:800}
+.kli .kwho{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.kli .kwho .av{flex:none;width:36px;font-size:14px;color:#fff}
+@media (max-width:620px){
+  .lrow{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .lrow .ld{grid-column:1/-1;font-size:13px}
+  .lrow .la{grid-row:2;grid-column:2}
+}
+
+/* Datum mit Pfeilen: einen Werktag vor/zurück (Wunsch von Max) */
+.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.drow input{text-align:center}
+
+/* Noten: Notenbuch unter „Lernende“ – alle Leistungen je Kind, Name links und Gesamt rechts bleiben stehen */
+.nbook{overflow-x:auto;background:var(--card);border-radius:var(--r-l);-webkit-overflow-scrolling:touch;outline-offset:2px}
+.nbook table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:17px}
+.nbook th,.nbook td{padding:8px 10px;text-align:center;white-space:nowrap;border-top:1px solid var(--line)}
+.nbook thead th{border-top:0}
+.nbook tbody td{font-weight:700}
+.nbook tbody tr{cursor:pointer}
+.nbook .nb-leer{color:var(--line);font-weight:900}
+/* Spaltengruppen: Gelb mündlich, Dunkelblau schriftlich (wie Gewichtungsbalken) */
+.nb-g th{font-size:13px;font-weight:800;color:var(--mut);padding:12px 10px 6px}
+.nb-g .nb-gm{box-shadow:inset 0 4px 0 var(--gelb);text-align:left}
+.nb-g .nb-gs{box-shadow:inset 0 4px 0 var(--wS,var(--tinte));text-align:left}
+.nbook{--wS:var(--tinte)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbook{--wS:#6f88b3}}
+:root[data-theme="dark"] .nbook{--wS:#6f88b3}
+.nb-h th{padding:2px 4px 8px;vertical-align:bottom}
+.nb-c button{display:grid;gap:1px;justify-items:center;max-width:96px;min-width:52px;margin:0 auto;padding:6px 8px;border:0;border-radius:var(--r-s);background:var(--bg);color:var(--ink);font:inherit}
+.nb-c b{font-size:13px;font-weight:800;max-width:80px;overflow:hidden;text-overflow:ellipsis}
+.nb-c small{font-size:12px;color:var(--mut);font-weight:700}
+/* Schnitt-Spalten etwas abgesetzt */
+.nb-avg{font-weight:800;color:var(--ink)}
+.nb-h .nb-avg{font-size:13px;color:var(--mut);padding-bottom:12px}
+td.nb-am{background:color-mix(in srgb,var(--gelb) 18%,var(--card))}
+td.nb-as{background:color-mix(in srgb,var(--wS) 8%,var(--card))}
+/* Name links und Gesamt rechts kleben beim Wischen */
+.nb-n{position:sticky;left:0;z-index:2;background:var(--card);text-align:left!important;padding-left:12px!important}
+.nb-n .nname{border:0;background:none;padding:0;font:inherit;color:var(--ink);font-weight:700}
+thead .nb-n{font-size:13px;color:var(--mut);font-weight:800;vertical-align:bottom;padding-bottom:12px}
+.nb-t{position:sticky;right:0;z-index:2;background:var(--card);font-weight:900!important;font-size:20px;box-shadow:-1px 0 0 var(--line)}
+thead .nb-t{font-size:13px;color:var(--mut);font-weight:800!important;vertical-align:bottom;padding-bottom:12px}
+@media (max-width:620px){
+  .nbook table{font-size:15px}
+  .nbook th,.nbook td{padding:6px 7px}
+  .nb-n{padding-left:8px!important}
+  .nb-n .nname b{max-width:64px}
+  .nb-t{font-size:17px}
+}
+
+/* Notenbuch, Runde 2 (Wunsch von Max): mündlicher Bereich gelb, schriftlicher Bereich im Dunkelblau der Kopfleiste.
+   Name und Gesamtnote bleiben grau. Die Schnitt-Spalten sind je eine Stufe kräftiger. */
+.nbook{--nbM:color-mix(in srgb,var(--fc,var(--gelb)) 30%,var(--card));--nbMs:var(--fc,var(--gelb));--nbS:#dde4ef;--nbSs:var(--tinte);--nbSl:rgba(27,42,65,.08);--nbSi:var(--tinte);--nbSc:rgba(255,255,255,.75);--nbSm:rgba(27,42,65,.6);--nbSe:rgba(27,42,65,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbook{--nbM:color-mix(in srgb,var(--fc,var(--gelb)) 25%,var(--card));--nbS:#2b3e5e;--nbSs:#1b2a41;--nbSl:rgba(255,255,255,.1);--nbSi:#fff;--nbSc:rgba(255,255,255,.12);--nbSm:rgba(255,255,255,.7);--nbSe:rgba(255,255,255,.25)}}
+:root[data-theme="dark"] .nbook{--nbM:color-mix(in srgb,var(--fc,var(--gelb)) 25%,var(--card));--nbS:#2b3e5e;--nbSs:#1b2a41;--nbSl:rgba(255,255,255,.1);--nbSi:#fff;--nbSc:rgba(255,255,255,.12);--nbSm:rgba(255,255,255,.7);--nbSe:rgba(255,255,255,.25)}
+.nbook .nb-m{background:var(--nbM);color:var(--tinte);border-top-color:rgba(27,42,65,.08)}
+.nbook .nb-s{background:var(--nbS);color:var(--nbSi);border-top-color:var(--nbSl)}
+.nbook td.nb-am,.nbook th.nb-am{background:var(--nbMs);color:var(--fcInk,var(--tinte))}
+.nbook td.nb-as,.nbook th.nb-as{background:var(--nbSs);color:#fff}
+.nbook td.nb-avg{font-weight:900}
+/* Gruppen-Köpfe: eigene runde Oberkante, Titel in Farbe des Bereichs */
+.nb-g .nb-gm,.nb-g .nb-gs{box-shadow:none;font-size:14px;letter-spacing:.01em;padding:12px 12px 4px}
+.nb-g .nb-gm{color:var(--fcInk,var(--tinte));border-radius:14px 0 0 0}
+.nb-g .nb-gs{color:var(--nbSi);border-radius:0 14px 0 0}
+/* Spaltenköpfe als kleine Karten auf der Farbfläche */
+.nb-c.nb-m button{background:rgba(255,255,255,.7);color:var(--tinte)}
+.nb-c.nb-m small{color:rgba(27,42,65,.65)}
+.nb-c.nb-s button{background:var(--nbSc);color:var(--nbSi)}
+.nb-c.nb-s small{color:var(--nbSm)}
+.nb-h th.nb-am{color:var(--fcInk,var(--tinte))}.nb-h th.nb-as{color:#fff}
+/* leere Felder: kleiner Punkt in der Farbe des Bereichs */
+.nbook td.nb-m.nb-leer{color:rgba(27,42,65,.25)}
+.nbook td.nb-s.nb-leer{color:var(--nbSe)}
+/* Antippen-Hervorhebung: ganze Zeile leicht abdunkeln, Farben bleiben */
+.nbook tbody tr:hover>*{filter:brightness(.95)}
+/* kleiner Abstand zwischen den Farbflächen und dem grauen Rand */
+.nbook thead .nb-n,.nbook tbody .nb-n{box-shadow:inset -6px 0 0 var(--card)}
+/* Kopf des Notenbuchs: „Mündlich“ in kräftigem Gelb, „Schriftlich“ im kräftigen Kopfleisten-Blau (wie die Ø-Spalten) */
+.nbook thead .nb-m{background:var(--nbMs);color:var(--fcInk,var(--tinte))}
+.nbook thead .nb-s{background:var(--nbSs);color:#fff}
+.nbook thead .nb-c.nb-m button{background:rgba(255,255,255,.55)}
+.nbook thead .nb-c.nb-s button{background:rgba(255,255,255,.14);color:#fff}
+.nbook thead .nb-c.nb-s small{color:rgba(255,255,255,.7)}
+/* Handy: schlankes Notenbuch mit drei Zahlen, Spalten teilen sich die Breite */
+@media (max-width:620px){
+  .nbook table{table-layout:fixed}
+  .nbook .nb-avg,.nbook .nb-t{width:22%}
+  .nb-g .nb-gm,.nb-g .nb-gs{font-size:12px;padding:10px 6px 2px;text-align:center}
+  .nb-n .nname b{max-width:none;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Neues Fach: Vorschläge als Kacheln mit kleinem Gewichtungsbalken (Wunsch von Max) */
+.fvor{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fvor button{display:grid;gap:6px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit}
+.fvor .fv-t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fvor .fv-t b{font-size:17px;font-weight:800;min-width:0;overflow-wrap:anywhere}
+.fvor .fv-t .ic{width:20px;height:20px;color:var(--mut);flex:none}
+.fvor .fv-w{font-size:13px;font-weight:700;color:var(--mut)}
+.fvor .wmeter{height:5px}
+.fown{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:var(--r-m);border:2px dashed var(--line);background:transparent;font:inherit;font-weight:800;font-size:16px;color:var(--ink)}
+.fown .ic{width:20px;height:20px}
+
+/* Fächerfarben (Wunsch von Max): Spaltenköpfe auf der vollen Fachfarbe, Farbpunkt an nicht gewählten Fächern */
+.nbook thead .nb-c.nb-m button{background:rgba(255,255,255,.6);color:var(--tinte)}
+.nbook thead .nb-c.nb-m small{color:rgba(27,42,65,.7)}
+.ftabs .ftl button[aria-selected=false]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--fc);margin-right:8px;vertical-align:1px}
+/* Halten und Ziehen */
+.ftl button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.ftabs:has(.sortieren) .ftl button:not(.ziehen){opacity:.75}
+.ftl button.ziehen{transform:scale(1.08);box-shadow:0 8px 20px rgba(27,42,65,.25);opacity:1;cursor:grabbing;position:relative;z-index:5}
+/* Farbknopf rechts neben dem Namen, darunter die Farbauswahl */
+.fnrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.fcol{width:56px;min-height:44px;border-radius:var(--r-s);border:2px solid rgba(27,42,65,.12);background:var(--fc);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.fpal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px;padding:10px;background:var(--card);border-radius:var(--r-m)}
+.fpal[hidden]{display:none}
+.fpal button{height:44px;min-width:0;border-radius:var(--r-s);border:0;background:var(--sw);color:var(--swInk);display:grid;place-items:center}
+.fpal button .ic{width:22px;height:22px;opacity:0}
+.fpal button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--sw)}
+.fpal button[aria-pressed=true] .ic{opacity:1}
+
+/* Noten-Kopf: Export-Knopf links neben dem runden Plus */
+.nbtns{display:flex;align-items:center;gap:10px}
+/* Export-Knopf sieht aus wie das runde Plus (dunkelblau, Symbol weiß, gleich groß) */
+
+/* Kind-Fenster: Schnitte in Fachfarbe + Notenverlauf (Wunsch von Max) */
+.kfach{--kS:var(--tinte);--kSl:#dde4ef;display:grid;gap:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kfach{--kS:#8fa9d6;--kSl:#2b3e5e}}
+:root[data-theme="dark"] .kfach{--kS:#8fa9d6;--kSl:#2b3e5e}
+.kfach .kstat .km{background:var(--fc);color:var(--fcInk)}
+.kfach .kstat .km small{color:var(--fcInk);opacity:.85}
+.kfach .kstat .ks{background:#1b2a41;color:#fff}
+.kfach .kstat .ks small{color:rgba(255,255,255,.75)}
+.kfach .kstat .kg{background:#e9edf3;color:#1b2a41}
+.kfach .kstat .kg small{color:#5d6b80}
+.kchr{gap:12px;padding:8px 14px}
+.kchr b{min-width:30px;text-align:left}
+.kchr span{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kchr small{font-size:12px;font-weight:700;color:var(--mut)}
+.kdot{width:12px;height:12px;border-radius:50%;flex:none}
+.kdot.km{background:var(--fc)}.kdot.ks{background:var(--kS)}
+.kverl{background:var(--card);border-radius:var(--r-m);padding:10px 12px 4px}
+.kvh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kvh .kh{margin:0}
+.kleg{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.kleg i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:8px}
+.kleg i.km{background:var(--fc)}.kleg i.ks{background:var(--kS)}
+.kchart{overflow-x:auto;margin:0 -4px}
+.kchart svg{display:block}
+.kgrid line{stroke:var(--line,rgba(27,42,65,.1));stroke-width:1}
+.kgrid .ky{fill:var(--mut);font-size:12px;font-weight:700;text-anchor:end}
+/* Füllung kommt je Graph aus dem eigenen Verlauf (fill-Attribut) */
+.kchart .kl{fill:none;stroke:color-mix(in srgb,var(--fc) 55%,var(--ink));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.kp circle{stroke:var(--card);stroke-width:2.5}
+.kp.km circle{fill:var(--fc)}.kp.ks circle{fill:var(--kS)}
+.kp .kv{font-size:12px;font-weight:800;text-anchor:middle;fill:var(--ink)}
+.kp .kx{font-size:11px;font-weight:600;text-anchor:middle;fill:var(--mut)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kfach .kstat .kg{background:#2a3954;color:#e8eef7}:root:not([data-theme="light"]) .kfach .kstat .kg small{color:#9aa8bc}}
+:root[data-theme="dark"] .kfach .kstat .kg{background:#2a3954;color:#e8eef7}:root[data-theme="dark"] .kfach .kstat .kg small{color:#9aa8bc}
+
+/* Kind-Ansicht: mehr Luft über „Leistungen“, wenig zwischen Überschrift und Liste */
+.kleist{display:grid;gap:8px;margin-top:18px}
+.kleist .kh{margin:0}
+
+/* Kind-Ansicht: Hintergrund unlesbar machen (Datenschutz beim Zeigen an Eltern) */
+.ov.ov-privat{background:rgba(15,24,38,.62);-webkit-backdrop-filter:blur(18px) saturate(.8);backdrop-filter:blur(18px) saturate(.8)}
+
+/* Notenbuch-Köpfe: Abstand zwischen den Kästchen, zwei Zeilen, immer gleich hoch (Wunsch von Max) */
+.nb-h th.nb-c{padding:2px 4px 8px}
+.nbook.nb-viele .nb-h th.nb-c{min-width:66px}
+.nb-c button{min-width:0;width:100%;max-width:100px;padding:6px;grid-template-columns:minmax(0,1fr)}
+.nb-c b{min-width:0;max-width:none;width:100%;font-size:12px;line-height:1.2;height:2.4em;display:grid;align-content:center}
+.nb-c b span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Einstellungen: Darstellung Automatisch/Hell/Dunkel */
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
+.seg.seg3 button{font-size:16px;min-height:48px}
+/* Dunkel gewählt: dieselben Regeln wie bei System-Dunkel */
+:root[data-theme="dark"] .kid[aria-current=true]{background:#3a2f12}
+:root[data-theme="dark"] .btn.delBtn{background:#3a1d1f;border-color:#6b2c30}
+/* Darstellung: dunkelblauer Container, gewählter Knopf hellgrau (Wunsch von Max) */
+.seg.seg3{background:#1b2a41;padding:5px;gap:5px;border-radius:var(--r-m)}
+.seg.seg3 button{background:transparent;border:0;color:rgba(255,255,255,.8);min-height:44px}
+.seg.seg3 button[aria-pressed=true]{background:#e9edf3;color:#1b2a41}
+:root[data-theme="dark"] .seg.seg3{background:#0a1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg.seg3{background:#0a1220}}
+
+/* Notenbuch mit 8–14 Leistungen: Spalten rücken zusammen, damit nichts gewischt werden muss (Wunsch von Max) */
+.nbook.nb-dicht table{font-size:15px}
+.nbook.nb-dicht th,.nbook.nb-dicht td{padding-left:4px;padding-right:4px}
+.nbook.nb-dicht .nb-h th.nb-c{padding:2px 2px 8px}
+.nbook.nb-dicht .nb-c button{padding:5px 3px}
+.nbook.nb-dicht .nb-c b{font-size:11px}
+.nbook.nb-dicht .nb-c small{font-size:11px}
+.nbook.nb-dicht .nb-n{padding-left:10px!important}
+/* Titel bestimmen nicht die Spaltenbreite (sonst ungleich breite Spalten) */
+.nb-c b,.nb-c small{width:0;min-width:100%}
+/* Dunkelmodus: Noten im mündlichen Bereich hell schreiben (sonst dunkel auf dunklem Fachton) */
+:root[data-theme="dark"] .nbook td.nb-m{color:#e8eef7}
+:root[data-theme="dark"] .nbook td.nb-m.nb-leer{color:rgba(255,255,255,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbook td.nb-m{color:#e8eef7}:root:not([data-theme="light"]) .nbook td.nb-m.nb-leer{color:rgba(255,255,255,.25)}}
+/* Dunkelmodus: schriftlicher Ø-Bereich in hellerem Blau, damit er sich vom dunklen Hintergrund abhebt */
+:root[data-theme="dark"] .nbook{--nbSs:#34507f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbook{--nbSs:#34507f}}
+/* Liste: gleicher Abstand Fortschritt → Knöpfe wie Überschrift → Fortschritt (Wunsch von Max) */
+.ltop .lacts2{margin-top:10px}
+/* Sammelmail-Knöpfe aufgeräumt (Wunsch von Max): Schulmail groß oben, die zwei Kopier-Knöpfe gleich breit darunter */
+.sheet .rem{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sheet .rem .btn{width:100%;justify-content:center;text-decoration:none;margin:0}
+.sheet .rem #rmo{grid-column:1/-1}
+.sheet .rem #rmc:last-child{grid-column:1/-1}
+@media (max-width:620px){.sheet .rem{grid-template-columns:1fr;gap:8px}}
+/* Einstellungen: Startseite als Liste mit Symbol, Unterseiten mit Zurück-Pfeil (Wunsch von Max) */
+.sheet>.sh>.zur{flex:none;width:44px;height:44px;margin-left:-4px}
+.setl{display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden;margin-top:14px}
+.setz{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.setz+.setz{box-shadow:inset 0 1px 0 var(--line)}
+.setz:active{background:rgba(0,0,0,.04)}
+.setz[hidden]{display:none}
+.seti{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.seti .ic{width:21px;height:21px}
+.sett{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sett b{font-size:17px;font-weight:700}
+.sett small{font-size:14px;color:var(--mut);line-height:1.35} /* darf umbrechen statt „…“ – sonst fehlt z. B. das Halbjahresende auf dem Handy */
+.setz>.ic:last-child{flex:none;width:20px;height:20px;color:var(--mut)}
+.setl.gefahr{margin-top:28px}
+.setl.gefahr .sett b{color:var(--rot)}
+.setl+.note,.setl+p{margin-top:14px}
+/* Zahnrad im Zusammenhang: Bausteine im Eintragen-Pop-up */
+.pcol h4 .hgear{margin-left:auto;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.pcol h4 .hgear .ic{width:18px;height:18px}
+.pcol h4 .hgear:hover{background:var(--card)}
+/* Bausteine: Startliste als richtiger Knopf, auf dem Handy beide Knöpfe ganz breit, Fertig oben (Wunsch von Max) */
+.bstfuss{margin-top:16px}
+@media (max-width:620px){
+  .bstfuss{flex-direction:column;align-items:stretch;gap:8px}
+  .bstfuss .spacer{display:none}
+  .bstfuss .btn{width:100%;justify-content:center}
+  .bstfuss #fin{order:-1}
+}
+/* ---------- Schritt 5: Hinweise (2. Fassung: Orange/Glocke = Nachfassen, Grün/Stern = Loben) ---------- */
+.hsek{--h:var(--orange);--hd:#8a5300;--hl:#fff4dc;margin-top:18px}
+.hsek.lob{--h:var(--gruen);--hd:#136b3b;--hl:#e3f6ea}
+.hsek-kopf{display:flex;align-items:center;gap:14px;background:var(--hl);border-radius:var(--r-l);padding:14px 18px}
+.hsek-rund{width:48px;height:48px;border-radius:50%;background:var(--h);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 10px #0002}
+.hsek-rund .ic{width:26px;height:26px;stroke-width:2.3}
+.hsek-kopf h3{margin:0;font-size:22px;font-weight:800;color:var(--hd)}
+.hsek-kopf p{margin:2px 0 0;font-size:15px;color:var(--hd);opacity:.85}
+.hsek-kopf>div{flex:1}
+.hsek-n{min-width:40px;height:40px;padding:0 10px;border-radius:999px;background:var(--h);color:#fff;font-size:19px;font-weight:800;display:grid;place-items:center}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.hk{background:var(--card);border-radius:var(--r-l);padding:16px;display:flex;flex-direction:column;gap:14px}
+.hk-top{display:flex;align-items:center;gap:12px}
+.hk-top .av.sm{width:56px;font-size:20px}
+.hk-name{display:grid;gap:4px;min-width:0}
+.hk-name b{font-size:18px}
+.hk-art{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:3px 10px 3px 7px;border-radius:999px;background:var(--hl);color:var(--hd);font-size:14px;font-weight:800}
+.hk-art .ic{width:16px;height:16px}
+.hk-zahl{display:flex;align-items:center;gap:12px;background:var(--hl);border-radius:var(--r-m);padding:10px 14px}
+.hk-zahl strong{font-size:34px;line-height:1;font-weight:800;color:var(--hd);font-variant-numeric:tabular-nums}
+.hk-zahl>span{display:grid;justify-items:start;font-weight:700;color:var(--hd);font-size:16px}
+.hk-zahl small{font-weight:600;opacity:.8;font-size:14px}
+.hk-tage{display:flex;flex-wrap:wrap;gap:6px}
+.hk-tage time,.hk-beh time{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;white-space:nowrap}
+.hk-beh{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.hk-beh li{display:flex;align-items:baseline;gap:10px;font-size:15px}
+.hk-beh time{flex:none}
+.hk-acts{display:grid;gap:8px;margin-top:auto}
+.hk-acts .btn{width:100%;justify-content:center;padding:6px 12px;white-space:normal;text-align:center;line-height:1.2} /* passt immer hinein, notfalls zweizeilig (Wunsch von Max) */
+.hk-mail{background:var(--h);border-color:var(--h);color:#fff;font-weight:800}
+.lob .hk-mail{background:#17834a;border-color:#17834a;color:#fff}
+.hk-ohne{color:var(--hd)}
+.hk-ohne .ic{width:18px;height:18px}
+/* Erledigt: eigener Abschnitt wie Nachfassen/Loben, grau (Wunsch von Max: gut sichtbar) */
+.hsek.fin{--h:var(--tinte);--hd:var(--ink);--hl:var(--card)}
+.hsek.fin>summary{list-style:none;cursor:pointer}
+.hsek.fin>summary::-webkit-details-marker{display:none}
+.hsek-auf{display:grid;place-items:center;color:var(--mut)}
+.hsek-auf .ic{transition:transform .2s}
+.hsek.fin[open] .hsek-auf .ic{transform:rotate(180deg)}
+.hfin{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.hfin li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r-l);padding:12px 14px;--hd:#8a5300;--hl:#fff4dc}
+.hfin li.lob{--hd:#136b3b;--hl:#e3f6ea}
+.hfin li .av.sm{width:48px;font-size:17px}
+.hfin-t{flex:1;display:grid;gap:4px;min-width:0}
+.hfin-t b{font-size:16px}
+.hfin-wann{display:grid;justify-items:end;gap:2px;text-align:right}
+.hfin-wann b{font-size:14px}
+.hfin-wann small{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:13px;font-weight:700}
+.hfin-wann small .ic{width:14px;height:14px}
+.hpunkt{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+/* Zeichen auf der Kachel (oben links, wie der Kuchen oben rechts) */
+.kid .hmark{position:absolute;top:-8px;left:-8px;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 3px 10px #0003;z-index:1}
+.kid .hmark.lob{background:var(--gruen)}
+.kid .hmark .ic{width:19px;height:19px;stroke-width:2.4}
+/* Einstellungen → Hinweise */
+.hset{display:grid;gap:12px;margin:14px 0}
+.hregel{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.hregel.aus .hwerte{opacity:.4;pointer-events:none}
+.hkopf2{display:flex;align-items:center;gap:10px;cursor:pointer}
+.hkopf2 b{flex:1;font-size:17px}
+.hwerte{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.hwerte small{flex-basis:100%;color:var(--mut);font-size:14px}
+.hzeile{display:flex;align-items:center;gap:8px}
+.hstep{display:inline-flex;align-items:center;gap:6px}
+.hstep b{min-width:28px;text-align:center;font-size:18px}
+.hstep .iconBtn{width:40px;height:40px;font-size:20px}
+input.sw{-webkit-appearance:none;appearance:none;width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s}
+input.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
+input.sw:checked{background:var(--gruen)}
+input.sw:checked::after{transform:translateX(20px)}
+input.sw:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+@media (max-width:620px){
+  .hgrid{grid-template-columns:1fr}
+  .hsek-kopf{padding:12px 14px;gap:12px}.hsek-kopf h3{font-size:20px}.hsek-rund{width:42px;height:42px}
+  .hfin{grid-template-columns:1fr}
+  .kid .hmark{width:26px;height:26px;top:-6px;left:-6px}.kid .hmark .ic{width:15px;height:15px}
+}
+/* Hinweise-Einstellungen: Zahl als Eingabefeld (Wunsch von Max) */
+.hstep .hzahl{width:52px;height:40px;text-align:center;font-size:18px;font-weight:800;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);-moz-appearance:textfield}
+.hstep .hzahl::-webkit-inner-spin-button,.hstep .hzahl::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.hstep .hzahl:focus{outline:2px solid var(--c);outline-offset:1px}
+.hregel .hnote{color:var(--mut);font-size:14px}
+/* Bausteine & Mails: aufklappbare Bereiche (Wunsch von Max) */
+.accs{display:grid;gap:12px;margin-top:14px}
+.acc{background:var(--card);border-radius:16px;overflow:hidden}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;min-height:68px}
+.acc>summary::-webkit-details-marker,.acc2>summary::-webkit-details-marker{display:none}
+.acc-ic{width:40px;height:40px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.acc-ic .ic{width:22px;height:22px}
+.acc-t{flex:1;display:grid;gap:2px}
+.acc-t b{font-size:18px}
+.acc-t small{color:var(--mut);font-size:14px}
+.acc>summary>.ic:last-child,.acc2>summary>.ic:last-child{color:var(--mut);transition:transform .2s;flex:none}
+.acc[open]>summary>.ic:last-child,.acc2[open]>summary>.ic:last-child{transform:rotate(180deg)}
+.acc[open]>summary{box-shadow:inset 0 -1px 0 var(--line)}
+.acc-body{display:grid;gap:10px;padding:14px 16px 16px}
+.acc-body .ent{background:var(--bg)}
+.acc-body>.btn{justify-self:start}
+.acc2{background:var(--bg);border-radius:12px}
+.acc2>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.acc2>summary b{flex:1;font-size:16px}
+.acc2>summary small{color:var(--mut);font-size:13px;font-weight:700}
+.acc2-body{display:grid;gap:10px;padding:0 14px 14px}
+.acc2-body textarea{width:100%;min-height:200px;font-size:15px;line-height:1.45}
+.platz{display:flex;flex-wrap:wrap;gap:6px}
+.platz .chip{min-height:36px;padding:0 12px;font-size:14px;font-weight:700}
+.acc2-body>.btn{justify-self:start}
+@media (max-width:620px){
+  .acc-body>.btn,.acc2-body>.btn{justify-self:stretch;justify-content:center}
+  .acc-body form.row{flex-wrap:nowrap}
+}
+/* Nachfassen: ein Kind = eine Karte mit allen Anlässen (Wunsch von Max) */
+.hk-block{display:grid;gap:8px}
+.hk-zahl>span{gap:3px}
+.hk-zahl .hk-art{font-size:15px;padding:3px 10px 3px 7px;background:#fff}
+.hk.lob .hk-zahl>span{gap:0}
+/* Kästen weiß, Symbol in der Farbe der Kategorie (Wunsch von Max) */
+.hk-weiss .hk-zahl{background:var(--bg);border:1px solid var(--line)}
+.hk-weiss .hk-zahl strong,.hk-weiss .hk-zahl>span{color:var(--ink)}
+.hk-weiss .hk-zahl small{color:var(--mut);opacity:1}
+.hk-weiss .hk-zahl .hk-art{background:var(--card);color:var(--ink)}
+.hk-art[style*="--kc"] .ic{color:var(--kc);width:19px;height:19px;stroke-width:2.6}
+.hfin .hk-art[style*="--kc"]{background:var(--bg);color:var(--ink)}
+
+/* Sofort-Hinweis im Eintrage-Pop-up */
+.sofort{display:flex;align-items:center;gap:12px;background:#fff4dc;color:#8a5300;border-radius:var(--r-l);padding:10px 14px;margin:12px 0 0;--h:var(--orange)}
+.sofort .hsek-rund{width:38px;height:38px}.sofort .hsek-rund .ic{width:20px;height:20px}
+.sofort p{flex:1;margin:0;font-weight:700;font-size:15px}
+.sofort .btn{flex:none;color:#8a5300}
+@media (max-width:600px){.sofort{flex-wrap:wrap}.sofort .btn{width:100%;justify-content:center}}
+/* Im Blick (viele Fehltage): neutral grau */
+.hsek.abs{--h:var(--grau);--hd:#3c4757;--hl:#eceff4}
+.kid .hmark.abs{background:var(--grau)}
+/* Erledigt: Zeilen antippbar, mehrere Arten je Mail */
+.hfin li{padding:0}
+.hfin li>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;cursor:pointer;border-radius:var(--r-l)}
+.hfin li>button:focus-visible{outline:3px solid var(--tinte);outline-offset:2px}
+.hfin li.abs{--hd:#3c4757;--hl:#eceff4}
+.hfin-arten{display:flex;flex-wrap:wrap;gap:4px}
+/* Erledigt aufgeräumt (Wunsch von Max): Name eine Zeile, Schilder ohne Umbruch, Datum schmal rechts oben */
+.hfin li>button{align-items:center}
+.hfin-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfin-arten .hk-art{white-space:nowrap;font-size:13px;padding:2px 9px 2px 6px}
+.hfin-kopf{display:flex;align-items:baseline;gap:10px;min-width:0}
+.hfin-kopf>b:first-child{flex:1;min-width:0}
+.hfin-dat{flex:none;font-size:15px;font-variant-numeric:tabular-nums}
+.hfin-arten{align-items:center}
+.hfin-mail{margin-left:auto;display:flex;align-items:center;gap:4px;color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap}
+.hfin-mail .ic{width:14px;height:14px}
+.hmailtext{white-space:pre-wrap;background:var(--card);border-radius:var(--r-m);padding:14px 16px;font-size:15px;line-height:1.5;max-height:50vh;overflow:auto}
+
+/* Ferien und Feiertage */
+.calGrid button.fe,.calGrid button.fe:disabled{background:#dbe7f8;color:#2c4266;opacity:1;font-weight:600} /* Ferien und Feiertage blau (Max: Gelb doch nicht) */
+.freiInfo{display:flex;align-items:center;gap:8px;margin:4px 0 12px;padding:8px 14px;border-radius:var(--r-m);background:#e8f0fb;color:#2c4266;font-weight:700;font-size:15px}
+.freiInfo .ic{width:18px;height:18px;flex:none}
+.landl .setz[aria-checked="true"]{font-weight:800;color:var(--tinte)}
+.landl .setz[aria-checked="true"] b{font-weight:800}
+.hk-hinw{display:block;margin-top:6px;color:var(--hd);opacity:.8;font-size:13px;font-weight:600}
+.still{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:var(--r-m);background:#fff4dc;color:#8a5300;font-size:14px;font-weight:600}
+.still .ic{width:18px;height:18px;flex:none;margin-top:1px}
+.hregel.tmail{margin-top:14px}
+.still.ersetzt{flex-wrap:wrap;align-items:center}.still.ersetzt span{flex:1;min-width:180px}.still.ersetzt .btn{color:#8a5300}
+
+/* ---------- Profil: Verlauf je Kind ---------- */
+.item .itemAuf{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.item .itemAuf .tx{min-width:0}
+.sheet>.sh>.av{flex:none}
+.verlauf{display:grid;gap:10px;margin-top:8px}
+.vjahr{display:inline-flex;gap:4px;background:var(--card);border-radius:var(--r-m);padding:4px;justify-self:start}
+.vjahr button{border:0;background:none;border-radius:var(--r-s);padding:8px 14px;font:inherit;font-weight:700;font-size:15px;color:var(--mut);min-height:40px}
+.vjahr button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(27,42,65,.15)}
+.vzahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:620px){.vzahlen{grid-template-columns:repeat(2,1fr)}}
+.vz{display:grid;gap:2px;justify-items:start;text-align:left;border:0;background:var(--card);border-radius:var(--r-m);padding:10px 12px;color:var(--ink);font:inherit;min-height:72px}
+.vz-n{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.vz-l{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut);line-height:1.2}
+.vz-l .ic{width:14px;height:14px;flex:none;color:var(--c)}
+.vz.null{opacity:.55}
+.vz[aria-pressed=true]{background:var(--c);color:#fff;opacity:1}
+.vz[aria-pressed=true] .vz-l,.vz[aria-pressed=true] .vz-l .ic{color:#fff}
+.vmon{font-size:15px;font-weight:800;color:var(--mut);margin:10px 0 0}
+.vliste{list-style:none;margin:0;padding:0;display:grid;gap:2px;background:var(--card);border-radius:var(--r-l);overflow:hidden}
+.vliste>li>div,.vliste>li>button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.vliste>li+li{border-top:1px solid var(--line)}
+.vliste>li>button{cursor:pointer}
+.vliste>li>button:hover{background:color-mix(in srgb,var(--line) 50%,transparent)}
+.vdot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+.vdot .ic{width:16px;height:16px}
+.vtx{flex:1;min-width:0;display:grid;gap:2px}
+.vtx b{font-size:16px;line-height:1.3}
+.vtx span{color:var(--mut);font-size:14px;line-height:1.35}
+.vmarke{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.vmarke .ic{width:13px;height:13px}
+.vwann{flex:none;font-size:14px;font-weight:700;color:var(--mut);padding-top:2px;font-variant-numeric:tabular-nums}
+.vauf{flex:none;color:var(--mut);padding-top:2px}.vauf .ic{width:18px;height:18px}
+
+/* ---------- Hinweise: Erinnern (Listen mit Frist) ---------- */
+.hsek.erin{--h:var(--blau);--hd:#1e4bb0;--hl:#e6eefc}
+.hk-lsym{width:56px;height:56px;border-radius:50%;background:var(--hl);color:var(--hd);display:grid;place-items:center;flex:none}
+.hk-lsym .ic{width:26px;height:26px}
+.hk-namen{display:block;margin:1px 0 3px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35} /* direkt unter „… fehlen noch:“ (Wunsch von Max) */
+.hfin li.erin{--hd:#1e4bb0;--hl:#e6eefc}
+.hk-lsym.sm{width:44px;height:44px}.hk-lsym.sm .ic{width:22px;height:22px}
+
+/* ---------- Profil: vier Reiter, Leistungen ---------- */
+.seg.seg3.pteil{grid-template-columns:1fr 1.2fr 1.45fr 1.2fr}
+/* Reiter sitzen im festen Kopf und bleiben beim Scrollen oben (Wunsch von Max: Kopf fixiert) */
+.sheet>.sh:has(.pteil){flex-wrap:wrap}
+.sheet>.sh .pteil{flex-basis:100%;order:9;margin:4px 0 0}
+.seg.seg3.pteil button{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;font-size:14px;min-width:0}
+.pteil button .ic{width:18px;height:18px;flex:none}
+.pteil button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Smartphone (Wunsch von Max): nur die Symbole, der Name steht als Vorlesetext im Knopf */
+@media (max-width:620px){.seg.seg3.pteil{grid-template-columns:repeat(4,1fr)}.seg.seg3.pteil button{min-height:46px;padding:0}.pteil button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.pteil button .ic{width:22px;height:22px}}
+.pleist{display:grid;gap:22px;margin-top:8px}
+.kfname{display:flex;align-items:center;gap:8px;margin:0;font-size:19px;font-weight:800}
+.kfname i{width:12px;height:12px;border-radius:50%;background:var(--fc)}
+.kchart .kleer{text-anchor:middle;font-size:14px;font-weight:700;fill:var(--mut)}
+.item .pdet{width:46px;height:46px;flex:none}.item .pdet .ic{width:24px;height:24px}
+.gdTag{font-style:normal;font-size:12.5px;font-weight:800;color:var(--ink);background:var(--gelb);border-radius:6px;padding:3px 8px;white-space:nowrap;justify-self:start}
+.item .tx:has(.gdTag){display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+@media (min-width:621px){.item .tx .gdTag{margin-left:auto}} /* iPad: Schild rechtsbündig (Wunsch von Max), Handy: unter dem Namen */
+
+/* ---------- Profil: Knopf „Neues Elterngespräch“ und Liste ---------- */
+.sheet>.sh .pneu{background:var(--gelb);color:var(--tinte);margin-left:auto;min-height:42px;padding:0 14px;font-size:15px;gap:8px}
+.sheet>.sh .pneu .ic{width:18px;height:18px}
+/* Pfeile links/rechts der Reiter (Wunsch von Max): vorheriges/nächstes Kind */
+.sheet>.sh .pteilrow{flex-basis:100%;order:9;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.pteilrow>.pteil{flex:1;min-width:0;margin:0!important}.pteilrow>.iconBtn{flex:none;width:40px;height:40px}.pteilrow>.iconBtn:disabled{opacity:.35}
+.sheet>.sh:has(.pneu)>.x{margin-left:0}
+@media (max-width:620px){.sheet>.sh .pneu{width:44px;padding:0;justify-content:center}.sheet>.sh .pneu span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.pgl{margin-top:8px}
+.pgliste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pgliste button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:var(--r-l);background:var(--card);color:inherit;font:inherit;text-align:left}
+.pg-sym{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tinte);color:#fff;flex:none}.pg-sym.ent{background:var(--gelb);color:var(--tinte)}
+.pg-sym .ic{width:20px;height:20px}
+.pg-t{flex:1;display:grid;gap:2px;min-width:0}.pg-t b{font-size:17px}.pg-t small{color:var(--mut);font-size:14px}
+.pg-st{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e3f6ea;color:#136b3b}.pg-st.ent{background:#fff4dc;color:#8a5300}
+
+/* ---------- Elterngespräch: Dashboard über den ganzen Bildschirm ---------- */
+body.gd-offen{overflow:hidden}
+.gd{position:fixed;inset:0;z-index:45;background:var(--tafel);display:flex;flex-direction:column;color:var(--ink)}
+.gd-kopf{display:flex;align-items:center;gap:14px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));padding-top:max(12px,env(safe-area-inset-top));background:var(--bg);box-shadow:0 1px 0 var(--line);position:relative;z-index:2}
+.gd-kopf .av.md{width:52px;font-size:19px;border-radius:14px;flex:none}
+.gd-wer{flex:1;min-width:0}.gd-wer h2{margin:0;font-size:24px;font-weight:800;line-height:1.15}
+.gd-wer p{margin:2px 0 0;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd-status{font-size:13px;font-weight:700;color:var(--mut);background:var(--card);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.gd-x{font-size:26px;line-height:1}
+.gd-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.gd-in{max-width:1180px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-left)) 60px;display:grid;gap:18px}
+.gd h3{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:20px;font-weight:800}
+.gd h3 .ic{width:22px;height:22px}
+.gd h3 small{font-size:14px;font-weight:600;color:var(--mut);margin-left:4px}
+.gd-karte{background:var(--bg);border-radius:var(--r-l);padding:16px;box-shadow:0 1px 2px #1b2a410d,0 0 0 1px #1b2a410a}
+.gd-hilfe{color:var(--mut);font-size:14px;margin:0 0 10px}
+.gd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--bg);border-radius:var(--r-l);padding:12px 16px}
+.gd-meta label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mut);font-size:14px}
+.gd-meta label>span{white-space:nowrap;flex:none}
+.gd-meta label .ic{width:18px;height:18px}
+.gd-meta input{min-height:40px;border:1px solid var(--line);border-radius:var(--r-s);padding:0 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.gd-meta #gdteil{min-width:220px}
+.gd-dat{display:flex;align-items:center;gap:8px}.gd-dat>label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mut);font-size:14px}.gd-dat .iconBtn{width:40px;height:40px}
+.gd-meta b{color:var(--ink);font-size:16px}
+.gd-zr{margin-left:auto;font-size:13px;color:var(--mut)}
+/* Statistikleiste */
+.gd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.gd-kz{background:var(--bg);border-radius:var(--r-l);padding:10px 12px;display:grid;gap:3px;box-shadow:0 1px 2px #1b2a410d}
+.gd-kz small{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.2;min-height:30px;font-weight:800;color:var(--mut)}
+.gd-kz small .ic{width:15px;height:15px;color:var(--c)}
+.gd-kz b{font-size:28px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.gd-kz span{font-size:12px;color:var(--mut);font-weight:600;line-height:1.25}
+.gd-kz.null b{color:var(--mut)}
+/* Stärken und Entwicklungsfelder */
+.gd-zwei{display:grid;grid-template-columns:1fr;gap:18px} /* Stärken und Entwicklungsfelder untereinander, Überschriften dunkelblau wie die anderen (Wunsch von Max) */
+.gd-staerken{--g:var(--gruen);--gd:#136b3b;--gl:#e3f6ea}
+.gd-felder{--g:var(--orange);--gd:#8a5300;--gl:#fff4dc}
+.gd-l{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.gd-l li{display:flex;align-items:center;gap:6px}
+.gd-l li.leer{color:var(--mut);font-size:15px}
+.gd-wahl{flex:1;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-m);padding:9px 12px;font:inherit;font-size:15px;color:var(--ink);min-height:46px}
+.gd-hak{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:transparent}
+.gd-hak .ic{width:14px;height:14px;stroke-width:3}
+.gd-l li.an .gd-wahl{background:var(--gl);border-color:transparent;font-weight:700;color:var(--gd)}
+.gd-l li.an .gd-hak{background:var(--g);border-color:var(--g);color:#fff}
+.gd-l li.an>span:last-child{font-weight:700;color:var(--gd)}
+.gd-weg{width:38px;height:38px;border:0;border-radius:50%;background:var(--card);color:var(--mut);font-size:20px;flex:none}
+.gd-neu{display:flex;gap:8px}
+.gd-neu input{flex:1;min-height:44px;border:1px dashed var(--line);border-radius:var(--r-m);padding:0 12px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+.gd-neu .btn{min-height:44px;padding:0 12px}
+/* Noten */
+.gd-ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.gd-ngrid .kfach{gap:10px}
+.gd-tend{margin-left:auto;font-size:14px;font-weight:700;color:var(--mut);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ktendz{display:flex;justify-content:flex-end;margin-bottom:-4px}.ktendz .gd-tend{margin-left:0}
+.kfname .gd-tend{font-size:13px}
+.gd-tend.besser{color:#136b3b;background:#e3f6ea}.gd-tend.schlechter{color:#8a3b00;background:#ffeedd}
+/* Weitere Einträge */
+.gd-wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.gd-wk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gd-wk{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:0}.gd-wk .vdot{grid-row:span 2}
+.gd-wk b{font-size:16px;align-self:end}.gd-wk em{font-style:normal;color:var(--mut);font-size:14px;font-weight:700}
+.gd-w ul{margin:10px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14.5px;line-height:1.4}
+.gd textarea{width:100%;border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;font:inherit;font-size:16px;line-height:1.45;background:var(--bg);color:var(--ink);resize:vertical}
+.gd-text{white-space:pre-wrap;line-height:1.5}
+/* Vereinbarungen */
+.gd-vl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.gd-vl li{display:flex;align-items:flex-start;gap:12px}
+.gd-nr{width:32px;height:32px;border-radius:50%;background:var(--tinte);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.gd-vt{flex:1;display:grid;gap:8px}.gd-vt p{margin:4px 0 0;font-size:16px}
+.gd-vt textarea{min-height:52px}
+.gd-werl{display:flex;flex-wrap:wrap;gap:6px}
+.gd-werb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--mut);min-height:34px}
+.gd-werb[aria-pressed=true]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.gd-wer-an{background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.gd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gd-chips .chip{display:inline-flex;align-items:center;gap:6px;text-align:left;line-height:1.3;min-height:40px;height:auto;padding-top:7px;padding-bottom:7px;white-space:normal}.gd-chips .chip .ic{width:15px;height:15px;flex:none}
+.gd-bs{background:var(--bg);border-radius:var(--r-l);padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px #1b2a410d}
+.gd-bs h4,.gd-kat h4{margin:0 0 4px;font-size:16px;font-weight:800}
+.gd-bsg{display:grid;gap:6px;margin-top:12px}
+.gd-bsg small,.gd-kat h4{font-size:13px;font-weight:800;color:var(--mut)}
+.gd-kat h4{margin:12px 0 6px}
+.gd-vneu{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.gd-vneu label{font-size:16px;font-weight:800}
+.gd-vneu div{display:flex;gap:8px}
+.gd-vneu input{flex:1;min-width:0;min-height:50px;border:2px solid var(--gelb);background:#fffaeb;border-radius:var(--r-m);padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+.gd-vneu input:focus{outline:none;border-color:var(--tinte);background:var(--bg)}
+.gd-vneu .btn{gap:6px;min-height:50px}
+/* Notizen als einzelne Punkte (Wunsch von Max) */
+.gd-nl{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:6px}
+.gd-nl li{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;min-height:52px}
+.gd-ntx{flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}
+.gd-nneu{margin-top:10px;padding-top:0;border-top:0}
+.gd-nneu input{background:var(--bg);border:2px solid var(--line)} /* Notizfeld schlicht weiß (Wunsch von Max) */
+/* Notizen im weißen Kasten wie die Vereinbarungs-Bausteine (Wunsch von Max); Punkte darin hellgrau */
+.gd-nbox .gd-nl li{background:var(--card);box-shadow:none}
+.gd-nbox .gd-nl .gd-weg{background:var(--bg)}
+.gd-nbox .gd-nl:last-child{margin-bottom:0}
+.gd-nbox>.gd-hilfe{margin:0 0 2px}
+.gd-nbox>.gd-nneu:first-child{margin-top:0}
+/* „Weitere Stärken / Entwicklungsfelder“: Knopf öffnet ein Pop-up (Wunsch von Max) */
+/* Vereinbarungen wie Notizen (Wunsch von Max): graue Zeilen in der weißen Box, Textfeld ohne Rahmen, wächst mit */
+.gd-vbox .gd-vl li{align-items:center;padding:8px 8px 8px 12px}
+.gd-vbox .gd-nr{width:28px;height:28px;font-size:14px}
+.gd-vbox .gd-vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.gd-vbox .gd-vt textarea{flex:1 1 240px;min-height:0;resize:none;overflow:hidden;border:0;background:transparent;padding:6px 4px;line-height:1.45;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);border-radius:8px}
+.gd-vbox .gd-vt textarea:focus{background:var(--bg);outline:2px solid var(--line)}
+.gd-vbox .gd-vt p{flex:1 1 240px;margin:0;line-height:1.45}
+.gd-vbox .gd-werb{background:var(--bg);min-height:30px;padding:3px 10px;font-size:13px}
+.gd-vbox .gd-werb[aria-pressed=true]{background:var(--tinte)}
+.gd-vbox .gd-wer-an{background:var(--bg)}
+.gd-bsbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:48px;border:2px dashed var(--line);border-radius:var(--r-m);background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.gd-bsbtn:hover{border-color:var(--tinte)}
+.gd-bsbtn .ic{width:17px;height:17px}
+.gd-bsbtn small{font-size:13px;font-weight:800;color:var(--mut);background:var(--card);border-radius:999px;padding:1px 8px}
+.gd-bsohne{margin:0}
+.gd-katreiter.gd-bsreiter{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))} /* Anzahl der Reiter hängt an den gewählten Feldern */
+/* Weiße Boxen für Zahlen, Stärken/Entwicklungsfelder und Weitere Einträge (Wunsch von Max): Inhalt darin grau, ohne Schatten */
+/* Kacheln mit Werten deutlich abheben (Wunsch von Max): leichte Fläche in der Farbe des Bereichs, Zahl in der Farbe.
+   Kacheln mit 0 bleiben grau und blass. */
+.gd-statbox .gd-kz{background:color-mix(in srgb,var(--c) 13%,#fff);box-shadow:none}
+.gd-statbox .gd-kz b{color:color-mix(in srgb,var(--c) 75%,#1b2a41)}
+.gd-statbox .gd-kz small{color:var(--ink)}
+.gd-statbox .gd-kz.null{background:var(--card)}
+.gd-statbox .gd-kz.null b,.gd-statbox .gd-kz.null small{color:#a3adbd}
+.gd-statbox .gd-kz.null small .ic{color:#a3adbd}
+.gd-statbox .gd-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1000px){.gd-statbox .gd-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.gd-statbox .gd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Stärken / Entwicklungsfelder wie Notizen: graue Zeilen in der weißen Box */
+.gd-zwei{align-items:start}
+.gd-sfbox .gd-l{margin:0 0 4px;gap:6px}
+/* Zeile = grauer Streifen wie bei Notizen, × rechts darin */
+.gd-sfbox .gd-l li{background:var(--card);border-radius:var(--r-m);gap:0;padding-right:8px}
+.gd-sfbox .gd-l li.an{background:var(--gl)}
+.gd-sfbox .gd-wahl,.gd-sfbox .gd-l li.an .gd-wahl{background:transparent;border-color:transparent;min-height:52px;padding:8px 12px}
+.gd-sfbox .gd-weg{background:var(--bg)}
+.gd-sfbox>.gd-bsbtn{margin-top:12px}
+.gd-sfbox .gd-l li:not(:has(.gd-wahl)){background:var(--gl);border-radius:var(--r-m);padding:8px 12px;min-height:52px;gap:10px} /* abgeschlossenes Gespräch */
+.gd-bs.gd-wgrid{padding:14px}
+.gd-wgrid>.gd-karte{background:var(--card);box-shadow:none}
+.gd-katbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--gd);min-height:40px;margin:0 0 10px;cursor:pointer}
+.gd-katbtn .ic{width:16px;height:16px}
+.gd-katbtn small{font-size:13px;font-weight:800;color:var(--mut);background:var(--line);border-radius:999px;padding:1px 8px}
+.sheet.gd-katsheet{width:min(720px,100%);padding-bottom:0}
+.gd-katin{display:grid;gap:12px;padding-top:12px}
+.gd-katsuche{min-height:46px;border:1px solid var(--line);border-radius:var(--r-m);padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+/* Bereiche als Umschalter wie bei Noten (grauer Balken, aktiver Bereich weiß) – klar getrennt von den auswählbaren Einträgen darunter */
+.gd-katreiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--card);border-radius:var(--r-m)} /* 2×3-Raster (Wunsch von Max) */
+@media (max-width:620px){.gd-katreiter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gd-katreiter[hidden]{display:none}
+.gd-katreiter button{min-width:0;min-height:44px;border:0;border-radius:calc(var(--r-m) - 4px);background:none;padding:4px 8px;text-align:center;font:inherit;font-size:14px;line-height:1.2;font-weight:800;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.gd-katreiter button small{font-size:12px;font-weight:800;min-width:20px;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--ink)}
+.gd-katreiter button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(27,42,65,.14)}
+.gd-katreiter button[aria-pressed=true] small{background:var(--gelb);color:var(--tinte)}
+.gd-katgr{padding-top:4px}
+.gd-katgr[hidden],.gd-katgr .chip[hidden]{display:none}
+.gd-katchip .gd-hak{display:none}
+.gd-katchip[aria-pressed=true]{background:#fbefc4;border-color:var(--gelb);color:var(--tinte)}
+.gd-katchip[aria-pressed=true] .gd-hak{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gelb);flex:none}
+.gd-katchip[aria-pressed=true] .gd-hak .ic{width:13px;height:13px}
+.gd-katleer{margin:0;color:var(--mut);font-size:15px}
+.gd-katfuss{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:12px;box-shadow:0 -1px 0 var(--line);display:flex;justify-content:flex-end}
+.gd-katfuss .btn{min-width:160px;min-height:50px;justify-content:center}
+@media (max-width:620px){.gd-katfuss .btn{width:100%}}
+/* Unterschriften */
+.gd-sigs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gd-sig-eltern{grid-column:1/-1}
+.gd-sigf{background:var(--bg);border-radius:var(--r-l);padding:12px 16px 14px;position:relative;box-shadow:0 1px 2px #1b2a410d}
+.gd-sigk{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.gd-sigt{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+@media (max-width:620px){.gd-sigt{display:grid;gap:1px}} /* am iPhone steht der Name unter der Rolle (Wunsch von Max) */
+.gd-sigk b{font-size:15px}.gd-sigk small{color:var(--mut);font-size:14px}
+.gd-sigk .btn{min-height:34px;padding:0 10px;font-size:13px;margin-left:auto}
+.gd-pad{display:block;width:100%;height:auto;aspect-ratio:var(--ar,600/220);touch-action:none;cursor:crosshair;background:repeating-linear-gradient(transparent 0 0)}
+.gd-pad.breit{aspect-ratio:1200/220}
+.gd-halb{display:none}
+.gd-halb small{display:block;color:var(--mut);font-size:13px;font-weight:700;margin-top:6px}
+@media (max-width:620px){.gd-pad.breit,.gd-linie.breit{display:none}.gd-halb{display:block}}
+.gd-pad path{fill:none;stroke:#1b2a41;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.gd-linie{display:block;height:0;border-bottom:2px dashed var(--line);margin-top:-34px;margin-bottom:30px;pointer-events:none}
+.gd-sigbox>.gd-hilfe{margin:0 0 12px}
+.gd-sigbox .gd-sigf{background:var(--card);box-shadow:none}
+.gd-sigbox .gd-linie{border-bottom-color:#c3ccd9}
+.gd-sigbox .gd-kindb{border-color:#c3ccd9}
+.gd-kindb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed var(--line);border-radius:var(--r-l);background:transparent;font:inherit;color:var(--ink);cursor:pointer;padding:16px}
+.gd-kindb:hover{border-color:var(--tinte);background:var(--bg)}
+.gd-kplus{width:44px;height:44px;border-radius:50%;background:var(--tinte);color:#fff;display:grid;place-items:center}.gd-kplus .ic{width:22px;height:22px;stroke-width:2.6}
+.gd-kindb b{font-size:16px}.gd-kindb small{color:var(--mut);font-size:14px}
+/* Fußknöpfe (Wunsch von Max): alle gleich breit und gleich hoch; Verwerfen weiß mit rotem Rand */
+/* Abgesetzt von den Unterschriften (Wunsch von Max): Trennlinie mit Luft darüber */
+.gd-fuss{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:26px;padding-top:24px;border-top:2px solid var(--line)}
+.gd-fuss .btn{min-height:54px;padding:0 14px;font-size:16px;gap:8px;justify-content:center;text-align:center}
+.gd-entwh{margin:6px 0 0;text-align:right}
+.gd-entw{min-height:42px;padding:0 14px;gap:8px;font-size:15px;white-space:nowrap}.gd-entw .ic{width:18px;height:18px}
+.gd-fuss .gd-verw{background:transparent;border:2px solid var(--rot);color:var(--rot);font-weight:800}.gd-verw .ic{width:17px;height:17px}
+@media (max-width:620px){.gd-fuss{grid-auto-flow:row;gap:8px;margin-top:20px;padding-top:20px}.gd-fuss .btn{width:100%;justify-content:center}
+  .gd-fuss #gdfertig{order:1}.gd-fuss .gd-entwf{order:2}.gd-fuss .gd-verw{order:3}.gd-entwh{text-align:left}
+  .gd-entw{width:44px;padding:0;justify-content:center}.gd-entw span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gd-status{display:none}
+  .gd-kindb{min-height:96px;flex-direction:row;gap:12px}.gd-kindb small{display:none}.gd-vneu .btn span{display:none}}
+.gd-versand{background:var(--bg);border-radius:var(--r-l);padding:16px;box-shadow:0 1px 2px #1b2a410d}
+.gd-vrow{display:flex;flex-wrap:wrap;gap:10px}.gd-vrow .btn{min-height:50px;gap:8px}
+.gd-an{margin:10px 0 0;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+@media (max-width:620px){.gd-vrow .btn{width:100%;justify-content:center}}
+.gd-ende{display:flex;align-items:center;gap:10px;background:#e3f6ea;color:#136b3b;border-radius:var(--r-l);padding:14px 16px;font-weight:700;margin:0}
+@media (max-width:820px){.gd-zwei{grid-template-columns:1fr}.gd-sigs{grid-template-columns:1fr}.gd-ngrid{grid-template-columns:1fr}}
+@media (max-width:620px){.gd-wer h2{font-size:20px}.gd-status{display:none}.gd-in{padding:14px 12px 50px}.gd-stats{grid-template-columns:repeat(2,1fr)}.gd-kz b{font-size:26px}.gd-zr{margin-left:0}.gd-meta #gdteil{min-width:0;width:100%}.gd-meta label{flex-wrap:wrap}.gd-dat{flex-wrap:wrap;width:100%}.gd-dat>label{flex-wrap:nowrap;width:100%}.gd-dat .drow{flex:1}}
+/* Profil → Leistungen: kurze Übersicht aller Fächer oben (Wunsch von Max) */
+.kue{background:var(--card);border-radius:var(--r-m);padding:10px 12px;display:grid;gap:2px;margin-bottom:8px}
+.kue-k{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 4px}.kue-k .kh{margin:0}.kue-k small{font-size:13px;font-weight:700;color:var(--mut)}
+.kue-z{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px;border:0;border-top:1px solid var(--line,#e6e9ef);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.kue-z:first-of-type{border-top:0}
+.kue-z i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--fc)}
+.kue-n{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kue-z .gd-tend{margin-left:0;font-size:13px;padding:3px 9px}
+.kue-g{flex:none;min-width:46px;text-align:center;font-size:18px;background:var(--bg);border-radius:10px;padding:3px 6px}
+.kue-z .gd-tend.keine{background:none;padding:0}
+/* Profil → Bearbeiten: aufgeräumt wie das Elterngespräch (Wunsch von Max) */
+.pform{gap:18px;margin-top:8px}
+.pblock h4{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:18px;font-weight:800}
+.pblock h4 .ic{width:20px;height:20px}
+.pbox{background:var(--card);border-radius:var(--r-l);padding:14px 16px;display:grid;gap:14px}
+.pbox input{background:var(--bg)}
+.pform .err:empty{display:none}
+.pweg{margin-top:18px;padding-top:20px;border-top:2px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pweg>div{flex:1 1 220px;display:grid;gap:2px}.pweg small{color:var(--mut);font-size:14px}
+.pweg .delBtn{min-width:0;gap:8px}.pweg .delBtn .ic{width:18px;height:18px}
+@media (max-width:620px){.pweg .delBtn{width:100%}}
+/* Einstellungen → Sicherheit & Daten: Sicherung (Etappe 7) */
+.seth{margin:18px 0 8px;font-size:17px;font-weight:800}
+.sheet>.sh+.seth{margin-top:8px}
+.sichbox{background:var(--card);border-radius:var(--r-l);padding:14px 16px;display:grid;gap:12px}
+.sichbox .sub{margin:0}
+.sichst{display:flex;align-items:center;gap:12px}
+.sichst{border-radius:var(--r-m);padding:10px 12px;border:2px solid transparent}
+.sichst>.ic{flex:none;width:38px;height:38px;padding:8px;border-radius:50%;background:#fff}
+/* Ampel: gut = grün, bald = gelb, jetzt = orange (Wunsch von Max) */
+.sichst.gut{background:#e3f6ea;border-color:#9fd9b5}.sichst.gut>.ic,.sichst.gut b{color:#136b3b}
+.sichst.bald{background:#fff6d6;border-color:#f0d27a}.sichst.bald>.ic,.sichst.bald b{color:#7a5a00}
+.sichst.jetzt{background:#ffeedd;border-color:#f5b27a}.sichst.jetzt>.ic,.sichst.jetzt b{color:#a33f00}
+.sampel{display:inline-flex;align-items:center;gap:5px;justify-self:start;margin:3px 0 1px;padding:2px 9px 2px 6px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid transparent}
+.sampel .ic{width:15px;height:15px}
+.sampel.gut{background:#e3f6ea;color:#136b3b;border-color:#9fd9b5}.sampel.bald{background:#fff6d6;color:#7a5a00;border-color:#f0d27a}.sampel.jetzt{background:#ffeedd;color:#a33f00;border-color:#f5b27a}
+.sichst span{display:grid;gap:1px}.sichst b{font-size:17px}.sichst small{color:var(--mut);font-size:14px}
+.sichk{display:flex;flex-wrap:wrap;gap:10px}.sichk .btn{gap:8px}.sichk .btn .ic{width:18px;height:18px}
+@media (max-width:620px){.sichk .btn{flex:1 1 100%;justify-content:center}}
+.sichinfo{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:16px}
+.sichinfo>.ic{flex:none;width:22px;height:22px;color:#136b3b;margin-top:1px}
+.sichweg{margin-top:16px}
+/* Schuljahreswechsel (Etappe 7) */
+.sjl{display:grid;gap:12px;margin:14px 0 18px}
+.sjk{background:var(--card);border-radius:var(--r-l);padding:14px 16px;display:grid;gap:10px}
+.sjt{display:grid;gap:2px}.sjt b{font-size:20px;font-weight:800}.sjt small{color:var(--mut);font-size:14px}
+/* Auswahl ruhig (Wunsch von Max): weiß, gewählt mit blauem Rand und Haken; nichts vorgewählt */
+.seg.sjseg button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;min-height:48px;padding:4px 8px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.seg.sjseg button .ic{display:none;width:18px;height:18px}
+.seg.sjseg button[aria-pressed=true]{background:var(--bg);color:var(--pri);border-color:var(--pri)}
+.seg.sjseg button[aria-pressed=true] .ic{display:block}
+.seg.sjseg button.sjdel[aria-pressed=true]{color:var(--rot);border-color:var(--rot)}
+#sjok:disabled{opacity:.4;cursor:not-allowed}
+.sjoffen{margin-top:14px}
+@media (max-width:520px){.seg.sjseg{grid-template-columns:1fr!important}}
+/* Klasse wählen: Archiv */
+.carch .crow{align-items:center;background:var(--card);border-radius:var(--r-m);padding:8px 8px 8px 14px}
+.carcht{flex:1;min-width:0;display:grid;gap:1px}.carcht b{font-size:17px}.carcht small{color:var(--mut);font-size:14px}
+.carch .cedit{min-height:44px;width:44px;background:var(--bg)}
+.sett .sampel{align-self:flex-start}
+.carch .btn{background:var(--bg)}
+/* Empfehlung (Wunsch von Max, Variante 1): kleines Schild „Empfohlen“ auf dem oberen Rand, Knopf bleibt weiß */
+.seg.sjseg{padding-top:10px}
+.seg.sjseg button.empf{position:relative}
+.sjtip{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;line-height:1;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--pri);border:1px solid #9db8ee;white-space:nowrap}
+@media (max-width:520px){.seg.sjseg{row-gap:16px}}
+
+/* Dringende Erinnerung deutlich anders als die normale (Wunsch von Max): rot mit Ausrufezeichen */
+.hk-art.dringend{background:#fdecec;color:#b3261e}
+.hk-art.dringend .ic{color:var(--rot);stroke-width:2.6}
+.hk-zahl small.hk-spaet{color:#b3261e;opacity:1}
+/* Klasse exportieren / importieren (Wunsch von Max) */
+.cio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cio .btn{justify-content:center;background:var(--bg)}
+.cio .btn .ic{width:20px;height:20px}
+@media (max-width:420px){.cio{grid-template-columns:1fr}}
+.seg.exwahl{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.seg.exwahl.exumf{grid-template-columns:1fr 1fr}
+.seg.exwahl button{min-height:52px;padding:8px 10px}
+.seg.exwahl button>span{display:grid;gap:2px;text-align:left}
+.seg.exwahl.exumf button{justify-content:flex-start;align-items:flex-start}
+.seg.exwahl.exumf button .ic{margin-top:2px;flex:none}
+.seg.exwahl button small{font-size:13px;font-weight:600;color:var(--mut);line-height:1.3}
+#exname{word-break:break-all}
+/* PIN beim Klassen-Export: zwei schmale Felder nebeneinander, große Ziffern (Wunsch von Max) */
+.pinreihe{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input.pin{font-size:24px;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
+/* Import-Bestätigung aufgeräumt (Wunsch von Max) */
+.impsum{background:var(--card);border-radius:var(--r-l);padding:14px 16px;display:grid;gap:12px;margin-top:14px}
+.impkopf{display:flex;align-items:center;gap:12px}
+.impkopf>.ic{flex:none;width:36px;height:36px;padding:7px;border-radius:50%;background:#e3f6ea;color:#136b3b;stroke-width:2.6}
+.impkopf span{display:grid;gap:1px}.impkopf b{font-size:18px}.impkopf small{color:var(--mut);font-size:14px;font-weight:600}
+.impzahlen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.impzahlen li{display:flex;align-items:baseline;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.impzahlen b{font-size:16px;font-variant-numeric:tabular-nums}
+.imphin{display:flex;gap:10px;align-items:flex-start;margin:14px 2px 18px;font-size:15px;color:var(--mut);line-height:1.4}
+.imphin>.ic{flex:none;width:20px;height:20px;margin-top:1px}
