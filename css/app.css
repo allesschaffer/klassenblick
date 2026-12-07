@@ -26,8 +26,10 @@
 /* iOS 26 färbt die Statusleiste nach dem Seitenhintergrund (theme-color zählt nicht mehr).
    Darum ist der Grund hinter der Seite dunkel wie die Kopfzeile, die Seite selbst bleibt weiß (Wunsch von Max: kein grauer Schleier oben). */
 html{-webkit-text-size-adjust:100%;background:var(--bar)}
+/* iPadOS 26 nimmt die Farbe für Statusleiste und Schleier vom body – darum body dunkel, die eigentliche Seite (#app) weiß */
+#app{background:var(--bg);min-height:100dvh}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bar);z-index:21;pointer-events:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--font);overflow-x:clip;
+body{margin:0;background:var(--bar);color:var(--ink);font:17px/1.45 var(--font);overflow-x:clip;
   -webkit-tap-highlight-color:transparent;min-height:100dvh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
